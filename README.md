@@ -4,6 +4,8 @@ Review Linux Kubernetes Deployment configuration with paged findings and complet
 
 ![Manifest Review preview](docs/app.png)
 
+The review workspace places a large JSON editor beside the policy findings. A count strip distinguishes checks needing review from observed checks without presenting a security score. Filtering retains keyboard focus and uses a short transition that respects reduced-motion preferences.
+
 ## Run
 
 Requires Python 3.11+; no third-party runtime dependencies. Clone this repository and run from its root:

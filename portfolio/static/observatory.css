@@ -151,3 +151,40 @@ body[data-app] .panel .section-head a{color:var(--blue);font-size:12px;text-unde
 
 body[data-app] button.report-export{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:9px 13px;font:600 12px/1.5 Arial,sans-serif}
 body[data-app] button.report-export:hover:not(:disabled){background:var(--bg);border-color:var(--blue)}
+body[data-app=manifest]{--bg:#eef2f7;--paper:#eef2f7;--ink:#263b54;--muted:#64748b;--blue:#345f9e;--line:#d4dce6;background:var(--bg)}
+body[data-app=manifest] main{max-width:1650px;padding:0 3%}
+body[data-app=manifest] .workspace{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:28px;margin-top:28px;box-shadow:none}
+body[data-app=manifest] .source{--ink:#d8e6f6;--muted:#a5b8cf;--line:#354a65;--field:#15263c;background:#1c304b;color:var(--ink);border:0;border-radius:6px;padding:24px}
+body[data-app=manifest] .source textarea{height:520px;background:#15263c;tab-size:2;font:12px/1.8 ui-monospace,monospace;color:#d6e4f4;border-color:#354a65}
+body[data-app=manifest] .source .text-button{color:#a9d1ff!important}
+body[data-app=manifest] .source .primary{background:#c4ddff;color:#1c3456;border:0}
+body[data-app=manifest] .source #notice{color:#b2d3ff!important}
+body[data-app=manifest] .results{min-height:0;border:0;padding:0;background:transparent;min-width:0}
+body[data-app=manifest] .stats{margin:20px 0}
+body[data-app=manifest] .stat{padding:0 16px}
+body[data-app=manifest] .stat:first-child{padding-left:0}
+body[data-app=manifest] .stat strong{font:38px/1.4 ui-monospace,monospace}
+body[data-app=manifest] .policy-strip{padding:20px;background:#fff;border:1px solid var(--line);border-radius:5px}
+body[data-app=manifest] .policy-counts{display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted);margin-bottom:14px}
+body[data-app=manifest] .policy-counts b{font:24px ui-monospace,monospace;color:var(--ink);margin-right:5px}
+body[data-app=manifest] .policy-strip svg{display:block;width:100%;height:7px;border-radius:3px;overflow:hidden}
+body[data-app=manifest] .review-band{fill:#c38a40}
+body[data-app=manifest] .observed-band{fill:#6c9a9b}
+body[data-app=manifest] .policy-strip p{font-size:10px;margin:12px 0 0;color:var(--muted)}
+body[data-app=manifest] .summary{background:none;border:0;padding:0;font-size:11px;color:var(--muted)}
+body[data-app=manifest] #manifest-findings>label{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+body[data-app=manifest] #manifest-filter{padding:8px 12px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:4px}
+body[data-app=manifest] #manifest-findings>p{font-size:11px;color:var(--muted)}
+body[data-app=manifest] .finding{background:#fff;border:1px solid var(--line);border-left:3px solid #6c9a9b;padding:20px;border-radius:0 5px 5px 0;margin:14px 0}
+body[data-app=manifest] .finding.review{border-left-color:#c38a40}
+body[data-app=manifest] .finding h3{font-size:14px}
+body[data-app=manifest] .finding small{font-size:9px;background:#edf2f5;padding:3px 6px;border-radius:3px}
+body[data-app=manifest] .finding.review small{background:#f6eddf;color:#805423}
+body[data-app=manifest] .finding code{display:block;background:#f2f5f8;padding:8px 10px;margin:12px 0;color:#556b86}
+body[data-app=manifest] .finding p{font-size:12px;line-height:1.8;margin-bottom:0}
+body[data-app=manifest] .empty{border:1px dashed var(--line);margin-top:24px;min-height:380px}
+@media(max-width:760px){body[data-app=manifest] .workspace{display:block}body[data-app=manifest] .source{padding:18px;margin-bottom:24px}body[data-app=manifest] .source textarea{height:300px}body[data-app=manifest] .stat strong{font-size:30px}body[data-app=manifest] .empty{min-height:230px}}
+body[data-app=manifest] .source button{background:#253f5e;color:#d8e9ff;border-color:#526c89}
+body[data-app=manifest] .source button.text-button{color:#bedbff!important;background:transparent}
+body[data-app=manifest] .source button.primary{background:#c4ddff;color:#1c3456;border:0}
+body[data-app=manifest] .source #sample{color:#bedbff!important}

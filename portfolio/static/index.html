@@ -1,4 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manifest Review</title><link rel="stylesheet" href="/data.css"><link rel="stylesheet" href="/devops.css"><link rel="stylesheet" href="/identities.css"><link rel="stylesheet" href="/observatory.css"><script src="/observatory.js" defer></script><script src="/identities.js" defer></script><script src="/capabilities.js" defer></script><script src="/text_file.js" defer></script><script src="/devops.js" defer></script></head><body data-app="manifest">
-<header><a href="/">Manifest Review</a><span>LOCAL WORKSPACE</span><a href="https://github.com/Michaelhoang8/manifest-review">Source code ↗</a></header><main><div class="intro"><div><p class="eyebrow">THE CLOUD & DEVOPS WORKSPACE</p><h1>Plan the release.<br>Know the failure modes<span>.</span></h1><p>Inspect configurations, simulate delivery, and measure reliability.</p></div><div class="local">● LOCAL SANDBOX<small>No cloud credentials or resources required.<br>Every outcome is inspectable.</small></div></div>
-
-<div class="workspace"><section class="source"><div class="section-head"><h2 id="input-title">Deployment manifest</h2><button id="sample" class="text-button">Load sample</button></div><p id="input-help" class="hint"></p><label class="upload"><span id="file-label">Choose a UTF-8 file</span><input id="file" type="file"></label><label for="source">Paste input</label><textarea id="source" spellcheck="false"></textarea><fieldset id="pipeline-options" hidden><legend>Runner capacity</legend><label>Parallel workers<input id="workers" type="number" min="1" max="8" value="2"></label><p class="hint">Each retry takes the same duration and holds its worker. Failed jobs skip their downstream dependencies.</p></fieldset><fieldset id="reliability-options" hidden><legend>Reliability target</legend><label>SLO success percentage<input id="target" type="number" min="90" max="99.9999" step="0.0001" value="99.9"></label><p class="hint">Each timestamp is the start of a completed hourly bucket. Count requests that violate your chosen SLI as bad.</p></fieldset><button id="run" class="primary">Review manifest →</button><div id="notice" role="status" aria-live="polite"></div><p class="hint">Inputs are processed in memory. Samples are fictional. This workspace does not connect to clusters, execute jobs, or deploy resources.</p></section><section class="results" aria-label="DevOps results"><div class="section-head"><h2 id="result-title">Policy report</h2><button id="download" disabled>Download JSON</button></div><div id="result"></div></section></div><footer>Manifest Review<span>Independent application · local processing</span></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manifest Review</title>
+    <link rel="stylesheet" href="/data.css" />
+    <link rel="stylesheet" href="/devops.css" />
+    <link rel="stylesheet" href="/identities.css" />
+    <link rel="stylesheet" href="/observatory.css" />
+    <script src="/observatory.js" defer></script>
+    <script src="/identities.js" defer></script>
+    <script src="/capabilities.js" defer></script>
+    <script src="/text_file.js" defer></script>
+    <script src="/devops.js" defer></script>
+  </head>
+  <body data-app="manifest">
+    <header>
+      <a href="/">Manifest Review</a><span>LOCAL WORKSPACE</span
+      ><a href="https://github.com/Michaelhoang8/manifest-review"
+        >Source code ↗</a
+      >
+    </header>
+    <main>
+      <div class="workspace">
+        <section class="source">
+          <div class="section-head">
+            <h2 id="input-title">Deployment manifest</h2>
+            <button id="sample" class="text-button">Load sample</button>
+          </div>
+          <p id="input-help" class="hint"></p>
+          <label class="upload"
+            ><span id="file-label">Choose a UTF-8 file</span
+            ><input id="file" type="file" /></label
+          ><label for="source">Paste input</label
+          ><textarea id="source" spellcheck="false"></textarea>
+          <fieldset id="pipeline-options" hidden>
+            <legend>Runner capacity</legend>
+            <label
+              >Parallel workers<input
+                id="workers"
+                type="number"
+                min="1"
+                max="8"
+                value="2"
+            /></label>
+            <p class="hint">
+              Each retry takes the same duration and holds its worker. Failed
+              jobs skip their downstream dependencies.
+            </p>
+          </fieldset>
+          <fieldset id="reliability-options" hidden>
+            <legend>Reliability target</legend>
+            <label
+              >SLO success percentage<input
+                id="target"
+                type="number"
+                min="90"
+                max="99.9999"
+                step="0.0001"
+                value="99.9"
+            /></label>
+            <p class="hint">
+              Each timestamp is the start of a completed hourly bucket. Count
+              requests that violate your chosen SLI as bad.
+            </p>
+          </fieldset>
+          <button id="run" class="primary">Review manifest →</button>
+          <div id="notice" role="status" aria-live="polite"></div>
+          <p class="hint">
+            Inputs are processed in memory. Samples are fictional. This
+            workspace does not connect to clusters, execute jobs, or deploy
+            resources.
+          </p>
+        </section>
+        <section class="results" aria-label="DevOps results">
+          <div class="section-head">
+            <h2 id="result-title">Policy report</h2>
+            <button id="download" disabled>Download JSON</button>
+          </div>
+          <div id="result"></div>
+        </section>
+      </div>
+      <footer>
+        Manifest Review<span>Independent application · local processing</span>
+      </footer>
+    </main>
+  </body>
+</html>

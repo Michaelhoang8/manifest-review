@@ -86,7 +86,7 @@ window.analysisEmpty = function (mode) {
     train: ['Train your first baseline', 'Load labeled numeric data to compare a classifier with a majority-class baseline.'],
     search: ['Find a passage worth reading', 'Add a document collection and a query to rank matching passages.'],
     evaluate: ['Look beyond accuracy', 'Supply labels and prediction scores to explore errors and threshold tradeoffs.'],
-    manifest: ['Review before deployment', 'Load a Deployment manifest to inspect selected configuration policies.'],
+    manifest: ['No policy report', 'Load a Deployment manifest and run the selected policy checks.'],
     pipeline: ['Make the critical path visible', 'Define jobs and dependencies, then simulate their schedule with limited workers.'],
     reliability: ['Make your error budget concrete', 'Add hourly request counts and a reliability target to calculate budget consumption.']
   };
