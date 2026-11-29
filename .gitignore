@@ -4,3 +4,9 @@ __pycache__/
 data/
 .env
 coverage.xml
+.runtime/
+runtime/
+build/
+node_modules/
+test-results/
+playwright-report/

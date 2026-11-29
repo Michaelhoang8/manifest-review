@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "Actual downloaded bytes compared to read-only SQLite operation and every exact event; independent hash-chain recomputation; no app helpers imported",
+  "file": "browser-deploy-v1.json",
+  "bytes": 8097745,
+  "sha256": "c8c94e982b20517c1fef23aae38df84efc4441e79f89edf82b45a17b1744fa87",
+  "operation_id": "c0876154-a5b5-43c7-8108-d89026be7d56",
+  "events": 16,
+  "observations": 11,
+  "chain_head": "562d92f62d1a16e433f3ecbe49c7be297b912231aad3548296e8b99ac65574bf",
+  "database": "qualification-final.db"
+}

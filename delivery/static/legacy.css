@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Unbounded;
+  src: url("/studio/fonts/Unbounded.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url("/studio/fonts/AtkinsonHyperlegibleNext.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+html {
+  color-scheme: dark;
+  background: #0a0c1b;
+}
+body[data-app="manifest"] {
+  color-scheme: dark;
+  --ink: #ecebf3;
+  --muted: #a2a5bd;
+  --blue: #d9ac74;
+  --line: #363b52;
+  --bg: #0a0c1b;
+  --surface: #14172d;
+  --field: #101326;
+  --paper: #0a0c1b;
+  --accent: #d9ac74;
+  --gold: #d9ac74;
+  background: #0a0c1b;
+  color: #ecebf3;
+  font-family: Atkinson, sans-serif;
+}
+body[data-app="manifest"]
+  :is(
+    header,
+    main,
+    .workspace,
+    .source,
+    .results,
+    .panel,
+    .summary,
+    .finding,
+    .empty
+  ) {
+  background: #0a0c1b;
+  color: #ecebf3;
+}
+body[data-app="manifest"] :is(.source, .results, .summary, .finding) {
+  background: #14172d;
+  border-color: #363b52;
+}
+body[data-app="manifest"] .source {
+  --ink: #ecebf3;
+  --muted: #a2a5bd;
+  --line: #363b52;
+  --field: #101326;
+}
+body[data-app="manifest"] :is(button, input, select),
+body[data-app="manifest"] #manifest-filter {
+  background: #23273d;
+  color: #ecebf3;
+  border-color: #454b65;
+}
+body[data-app="manifest"] input::file-selector-button {
+  background: #23273d;
+  color: #ecebf3;
+  border: 1px solid #454b65;
+  font-family: Atkinson, sans-serif;
+}
+body[data-app="manifest"] .policy-strip {
+  background: #101326;
+  border-color: #363b52;
+}
+body[data-app="manifest"] :is(.stat strong, .policy-counts b) {
+  font-family: Unbounded, sans-serif;
+  color: #ecebf3;
+}
+body[data-app="manifest"] .policy-counts,
+body[data-app="manifest"] .policy-strip p {
+  color: #a2a5bd;
+  font: 13px/1.5 Atkinson, sans-serif;
+}
+body[data-app="manifest"] .finding code {
+  background: #0e1121;
+  border: 1px solid #363b52;
+}
+body[data-app="manifest"] .finding small {
+  background: #233d38;
+  color: #b8e3d7 !important;
+}
+body[data-app="manifest"] .finding.review small {
+  background: #443426;
+  color: #f1cea3 !important;
+}
+body[data-app="manifest"] :is(h1, h2, h3, header > a:first-child) {
+  font-family: Unbounded, sans-serif;
+}
+body[data-app="manifest"]
+  :is(
+    p,
+    label,
+    button,
+    input,
+    textarea,
+    select,
+    .hint,
+    .status,
+    .finding p,
+    .finding small,
+    .finding code
+  ) {
+  font-family: Atkinson, sans-serif;
+  font-size: 14px;
+}
+body[data-app="manifest"] textarea {
+  background: #101326 !important;
+  color: #ecebf3 !important;
+  border-color: #454b65 !important;
+  font:
+    14px/1.6 Atkinson,
+    sans-serif;
+}
+body[data-app="manifest"] .primary {
+  background: #d9ac74 !important;
+  color: #201b18 !important;
+  border-color: #d9ac74;
+}
+body[data-app="manifest"]
+  :is(.hint, header span, .finding small, .finding code, .finding .action) {
+  color: #a2a5bd !important;
+}
+body[data-app="manifest"] #notice {
+  background: #292c43 !important;
+  color: #ddd9f3 !important;
+}
+body[data-app="manifest"] #notice.error {
+  background: #39272f !important;
+  color: #f1c2ba !important;
+}
+body[data-app="manifest"] .status {
+  background: #233d38;
+  color: #a3d4c6;
+}
+body[data-app="manifest"] .status.failed {
+  background: #39272f;
+  color: #e99b98;
+}
+body[data-app="manifest"] .finding {
+  border-left-color: #a3d4c6;
+}
+body[data-app="manifest"] .finding.review {
+  border-left-color: #d9ac74;
+}
+body[data-app="manifest"] .text-button {
+  background: transparent;
+  color: #d9ac74 !important;
+}
+body[data-app="manifest"] .timeline text {
+  fill: #ecebf3;
+  font-family: Atkinson, sans-serif;
+}
+@media (max-width: 650px) {
+  body[data-app="manifest"] header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body[data-app="manifest"] .workspace {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-11-29T23:24:32.333650+00:00",
+  "status": "passed",
+  "python": "3.13.17",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "checks": [
+    {
+      "command": ".venv/Scripts/python -m unittest discover -s tests -q",
+      "cases": 49,
+      "status": "passed",
+      "includes": "14 preserved legacy, 18 delivery, 7 retained-data HTTP, 2 controlled live-adapter HTTP, 8 independent-oracle tests"
+    },
+    {
+      "command": "node --test",
+      "cases": 11,
+      "status": "passed",
+      "includes": "6 actual handler/host-double asynchronous and text-boundary cases; 5 preserved legacy cases"
+    },
+    {
+      "command": "python check_js.py and node --check delivery/static/app.js",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/Scripts/python scripts/qualify.py --database runtime/qualification-final.db",
+      "status": "passed",
+      "actual_scenarios": 5
+    },
+    {
+      "command": ".venv/Scripts/python scripts/reconcile.py",
+      "status": "passed",
+      "application_imports": false,
+      "observations": 86
+    }
+  ],
+  "hosted_browser": "Authored but not yet executed; do not infer a passing CI run or recording from this local record.",
+  "local_browser": "Parent CUA review is recorded separately; this record does not claim a local Playwright run.",
+  "regressions": [
+    "Controller must observe the current generation; applied-generation drift is rejected.",
+    "Repeated cancellation is rejected without adding a second cancel-request event."
+  ]
+}

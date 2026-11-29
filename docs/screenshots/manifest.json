@@ -1,0 +1,85 @@
+{
+  "capture_method": "Actual running application, parent CUA review; dimensions below are decoded image dimensions, not assumed requested viewports",
+  "screenshots": [
+    {
+      "file": "browser-deployment.jpg",
+      "description": "Actual v1 release submitted through the browser: generation 22 completed with 11 retained observations; its saved export independently matches SQLite.",
+      "width": 1265,
+      "height": 1390,
+      "bytes": 116855,
+      "sha256": "c1046a41df126bd19d4425a1033ac3353bb240af645b6442aa606928e30c4998"
+    },
+    {
+      "file": "deploy-controls.jpg",
+      "description": "Live fixed-catalog release controls targeting only the dedicated local namespace.",
+      "width": 1280,
+      "height": 720,
+      "bytes": 36462,
+      "sha256": "1dfd04b23e7e2b8aedb00fe2d509a685b2bee20ba013a93062e325b5869e20ba"
+    },
+    {
+      "file": "legacy.jpg",
+      "description": "Actual preserved static Linux Deployment review with dark styling and local fonts.",
+      "width": 1265,
+      "height": 1939,
+      "bytes": 190145,
+      "sha256": "ea79eca5ee8c006a7c9f05c39041e155baee9aaab9b55de5eb9a90ae6d17f5c9"
+    },
+    {
+      "file": "mobile.jpg",
+      "description": "Actual narrow viewport of the rollout workbench.",
+      "width": 375,
+      "height": 2145,
+      "bytes": 89991,
+      "sha256": "3995c2fd259722e03df5ff7a9f7a58573988a707ba5b281aeaa21fb4ab07d0a7"
+    },
+    {
+      "file": "pod-identity.jpg",
+      "description": "Actual Pod identity inspector with runtime image digest and ownership information.",
+      "width": 1280,
+      "height": 720,
+      "bytes": 38060,
+      "sha256": "20e365e91885dc7b47a84f2d6d0db05e12d0c9dd91b282734ec91ab777103e4d"
+    },
+    {
+      "file": "qualification.jpg",
+      "description": "Actual retained five-scenario qualification history.",
+      "width": 1265,
+      "height": 1091,
+      "bytes": 114436,
+      "sha256": "675a0b0c07a8eb75a3fa793ab6fb962ac1dabbe4d7e7fede393a95c6b2d0bc7c"
+    },
+    {
+      "file": "recovery.jpg",
+      "description": "Actual healthy v2 recovery operation.",
+      "width": 1265,
+      "height": 1390,
+      "bytes": 115841,
+      "sha256": "dd420a1f83a945651db789b15617494a7def2d32b52203c70de5103e1fccbef8"
+    },
+    {
+      "file": "rollback.jpg",
+      "description": "Actual restoration of the v1 template and controller revision.",
+      "width": 1265,
+      "height": 1390,
+      "bytes": 115330,
+      "sha256": "9208ccfa5a1fb131d43017f051893c60de400a82981298dd27cb786814055086"
+    },
+    {
+      "file": "rollout-failure.jpg",
+      "description": "Actual retained readiness-failure operation: controller deadline, revision lanes, owned Pod states and sampled v1 responses.",
+      "width": 1265,
+      "height": 1390,
+      "bytes": 122484,
+      "sha256": "5fada9fd1976f8d1e05b683dadaee628d43e710bfa90b7861a48baaa7d3cf088"
+    },
+    {
+      "file": "source-observation.jpg",
+      "description": "Actual source JSON for a selected hash-chained observation.",
+      "width": 1280,
+      "height": 720,
+      "bytes": 57024,
+      "sha256": "8dd23a04dbeb26baacf294f9fde45ecf2e9d8fd1b49ba1cd4c21cbf79bfce5ca"
+    }
+  ]
+}

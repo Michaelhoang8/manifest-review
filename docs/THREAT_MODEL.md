@@ -1,0 +1,13 @@
+# Trust boundary
+
+The browser can request one of three controlled releases, resume an existing operation, or stop local observation with a revision check. It cannot provide arbitrary Kubernetes objects, namespaces, credentials, image references, commands or network destinations. The HTTP service binds loopback, checks Host, requires JSON plus a custom header for mutations, rejects cross-origin requests, and provides no CORS access. JSON rejects duplicate keys, nonfinite values and invalid Unicode. This is a local single-user tool, not an authenticated multi-user service.
+
+The kubeconfig must contain exactly one dedicated context, the exact loopback HTTPS endpoint, an embedded CA and embedded client certificate/key. External credential files, exec plugins, proxy URLs, merged contexts and TLS bypasses are rejected before the official client loads it. Credentials remain ignored under runtime and never appear in exports. The namespace UID and ownership label are pinned locally.
+
+The local Docker daemon, Kubernetes control plane, compiled fixture source, runtime image catalog and filesystem are trusted. A Docker administrator or process with cluster-admin credentials can bypass this app's file lock or rewrite its SQLite database. Spec/UID/generation drift checks detect observed changes; they cannot authenticate history against an administrator who copies operation annotations or rewrites all evidence. resourceVersion is a single-object optimistic concurrency check, not a transaction spanning SQLite, Kubernetes and every sequential read.
+
+Workloads run as nonroot with a read-only root filesystem, all Linux capabilities dropped, RuntimeDefault seccomp, no service-account token mount and bounded resources. The k3d server itself is privileged as required by the local Kubernetes development environment. This is not a production hardening certification or a sandbox for user-supplied containers.
+
+Kubernetes names, condition messages and source JSON are treated as text in the UI. Dynamic values use `textContent` or text nodes, never HTML interpolation. Asynchronous state/detail/source requests have revision fences so old responses cannot silently replace a newer selection. Input/export state is cleared while a different operation loads.
+
+Evidence limitations: sequential snapshots may span controller transitions; HTTP requests go through the authenticated Kubernetes Service proxy, not an external load balancer; the sample set does not prove continuous availability, latency percentiles at scale, multi-node resilience, or production recovery-time objectives. The deliberate readiness failure leaves liveness healthy; it is not a simulated node outage or application crash.

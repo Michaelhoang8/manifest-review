@@ -105,6 +105,11 @@ def handler_for(database, api_key=None):
                 return
             files = {'/': ('index.html', 'text/html; charset=utf-8'), '/identities.css': ('identities.css', 'text/css; charset=utf-8'), '/devops.js': ('devops.js', 'text/javascript; charset=utf-8'), '/text_file.js': ('text_file.js', 'text/javascript; charset=utf-8'), '/devops.css': ('devops.css', 'text/css; charset=utf-8'), '/capabilities.js': ('capabilities.js', 'text/javascript; charset=utf-8'), '/observatory.css': ('observatory.css', 'text/css; charset=utf-8'), '/identities.js': ('identities.js', 'text/javascript; charset=utf-8'), '/data.css': ('data.css', 'text/css; charset=utf-8'), '/observatory.js': ('observatory.js', 'text/javascript; charset=utf-8')}
             if path not in files:
+                extra = {'/studio/legacy.css': ('legacy.css', 'text/css; charset=utf-8'), '/studio/fonts/Unbounded.ttf': ('fonts/Unbounded.ttf', 'font/ttf'), '/studio/fonts/AtkinsonHyperlegibleNext.ttf': ('fonts/AtkinsonHyperlegibleNext.ttf', 'font/ttf')}
+                if path in extra:
+                    name, mime = extra[path]
+                    self.reply(200, (STATIC.parent.parent / 'delivery' / 'static' / name).read_bytes(), mime)
+                    return
                 self.reply(404, {'error': 'Not found'})
                 return
             name, mime = files[path]

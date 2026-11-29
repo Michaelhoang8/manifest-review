@@ -1,0 +1,17 @@
+{
+  "k3d": "v5.9.0",
+  "k3d_checksums_sha256": "ed820bf83134bb0e5f0980f44c16e643ae956c1aeeb3f17ca120c9cd0a41262b",
+  "k3s_version": "v1.37.2+k3s1",
+  "k3s_image": "rancher/k3s:v1.37.2-k3s1@sha256:bc340b84540f351ae23a1cef63b93d05bab20e12318d8186d60ce127c10d2124",
+  "k3s_index_sha256": "21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332",
+  "k3d_tools_image": "ghcr.io/k3d-io/k3d-tools:5.9.0@sha256:f18c1e21aba123fe6ff315c514a0feffc005f587aa3db773e89489c2118842dd",
+  "platform": "linux/amd64",
+  "python_kubernetes": "37.0.3",
+  "cluster": "manifest-review-lab",
+  "context": "k3d-manifest-review-lab",
+  "namespace": "manifest-review-study",
+  "api": "https://127.0.0.1:16912",
+  "server_memory_bytes": 2415919104,
+  "server_cpus_after_create": 2,
+  "verified_utc": "2026-11-29"
+}

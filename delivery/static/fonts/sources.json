@@ -1,0 +1,30 @@
+{
+  "license": "SIL Open Font License 1.1",
+  "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "files": [
+    {
+      "file": "Unbounded.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/unbounded/Unbounded%5Bwght%5D.ttf",
+      "sha256": "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f",
+      "bytes": 778272
+    },
+    {
+      "file": "Unbounded-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/unbounded/OFL.txt",
+      "sha256": "31e5d4e83955e7103c34570dd49b0570ef490800bd65b42923c0dd02445263b3",
+      "bytes": 4392
+    },
+    {
+      "file": "AtkinsonHyperlegibleNext.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf",
+      "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
+      "bytes": 114552
+    },
+    {
+      "file": "AtkinsonHyperlegibleNext-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/atkinsonhyperlegiblenext/OFL.txt",
+      "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+      "bytes": 4431
+    }
+  ]
+}

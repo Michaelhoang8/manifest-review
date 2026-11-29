@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.webm -text
+*.mp4 -text
+*.gz -text
+*.ttf -text
+delivery/static/fonts/*OFL.txt -text -whitespace

@@ -1,0 +1,41 @@
+{
+  "employer": "Affirm",
+  "title": "Software Engineer I, Backend (Continuous Delivery)",
+  "location": "Remote Canada",
+  "url": "https://job-boards.greenhouse.io/affirm/jobs/8181185003",
+  "api_url": "https://boards-api.greenhouse.io/v1/boards/affirm/jobs/8181185003",
+  "posting_id": 8181185003,
+  "first_published": "2026-11-12T18:15:57-05:00",
+  "verified_utc_date": "2026-11-29",
+  "verification": "Official employer posting body and application form rendered; API source retained in the parent research workspace.",
+  "api_snapshot_sha256": "e1da0bba874748d3cf3d19380c0623139e8a592905667b4f8ce49e852b6eada0",
+  "seniority": "Engineer I; the posting asks for previous work or internship experience. This project does not establish applicant eligibility.",
+  "summary": "The Continuous Delivery team builds automated release workflows, predictable rollouts and recovery mechanisms. The role asks for Python or Kotlin backend experience, familiarity with distributed systems and Kubernetes, and readable, tested code. Remote Canadian eligibility includes Alberta. This project exercises a bounded local delivery workflow, not Affirm infrastructure.",
+  "mapping": [
+    {
+      "duty": "Predictable rollouts",
+      "implementation": "Real Deployment, ReplicaSet, Pod and EndpointSlice observations; fixed readiness and progress gates."
+    },
+    {
+      "duty": "Resilient recovery",
+      "implementation": "Durable SQLite intent, UID/spec binding, actual process interruption after API apply, and generation-preserving recovery."
+    },
+    {
+      "duty": "Developer productivity and visibility",
+      "implementation": "Revision lanes, observation scrubber, source JSON, immutable event exports and repeatable qualification."
+    },
+    {
+      "duty": "Clear, well-tested backend code",
+      "implementation": "Python transport and state machine, negative HTTP/identity tests, independent raw-object reconciliation and hosted local-cluster checks."
+    }
+  ],
+  "outside_scope": [
+    "Affirm systems",
+    "AWS",
+    "MySQL",
+    "production scale",
+    "multi-cluster orchestration",
+    "distributed leader election",
+    "production availability guarantees"
+  ]
+}

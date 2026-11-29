@@ -1,0 +1,91 @@
+{
+  "schema": "manifest-review-independent-oracle/v1",
+  "checked_utc": "2026-11-29T23:24:06.696506+00:00",
+  "status": "passed",
+  "imports_application_code": false,
+  "scope": "Hash-chain, source identity, raw controller/Pod/EndpointSlice/response agreement, explicit failure and unchanged-generation recovery. Sequential snapshots do not prove continuous availability.",
+  "cases": [
+    {
+      "case": "baseline",
+      "status": "succeeded",
+      "observations": 12,
+      "successful_http_samples": 12,
+      "failed_http_samples": 0,
+      "sampled_releases": {
+        "v2": 7,
+        "v1": 5
+      },
+      "minimum_observed_available": 2,
+      "first_received_at": "2026-11-29T23:23:15.634Z",
+      "last_elapsed_ms": 5937.63390003005,
+      "generation": 17,
+      "chain_head": "987cda7863e7d1ed20495b65078c363c31db2adb872e72105cb637b344579c6f"
+    },
+    {
+      "case": "readiness-failure",
+      "status": "failed",
+      "observations": 39,
+      "successful_http_samples": 39,
+      "failed_http_samples": 0,
+      "sampled_releases": {
+        "v1": 39
+      },
+      "minimum_observed_available": 2,
+      "first_received_at": "2026-11-29T23:23:21.784Z",
+      "last_elapsed_ms": 20751.48520001676,
+      "generation": 18,
+      "chain_head": "53aafc4ddfed6b9e9eef9b4ea8c5433502812f0438a35bea4c3ce6877c3de4b1"
+    },
+    {
+      "case": "recovery",
+      "status": "succeeded",
+      "observations": 14,
+      "successful_http_samples": 14,
+      "failed_http_samples": 0,
+      "sampled_releases": {
+        "v1": 11,
+        "v2": 3
+      },
+      "minimum_observed_available": 2,
+      "first_received_at": "2026-11-29T23:23:43.286Z",
+      "last_elapsed_ms": 7265.696800022852,
+      "generation": 19,
+      "chain_head": "9bcaca42b0be911eaf2a8a2eb6d2116407402e0a9de8f9ce565be2696cd1fb8f"
+    },
+    {
+      "case": "rollback",
+      "status": "succeeded",
+      "observations": 11,
+      "successful_http_samples": 11,
+      "failed_http_samples": 0,
+      "sampled_releases": {
+        "v2": 6,
+        "v1": 5
+      },
+      "minimum_observed_available": 2,
+      "first_received_at": "2026-11-29T23:23:50.809Z",
+      "last_elapsed_ms": 5555.415600014385,
+      "generation": 20,
+      "chain_head": "a9844a35ffef6db9d628615e363a1b271c9eb5e300e29138b98ad2b4325df563"
+    },
+    {
+      "case": "lost-ack-recovery",
+      "status": "succeeded",
+      "observations": 10,
+      "successful_http_samples": 10,
+      "failed_http_samples": 0,
+      "sampled_releases": {
+        "v1": 4,
+        "v2": 6
+      },
+      "minimum_observed_available": 2,
+      "first_received_at": "2026-11-29T23:23:57.268Z",
+      "last_elapsed_ms": 5027.701899991371,
+      "generation": 21,
+      "chain_head": "0c44a5120b7044d2dd661f795a510d0d02feee5dbeb83b498e2b4d38bbe2749b"
+    }
+  ],
+  "rollback_reused_replicaset_uid": "656e9ae1-e57f-4aba-bcef-155e6ebecca6",
+  "qualification_sha256": "0534393e8e704f2b2225204163accecfeb64dbf3d84c3dd04cb4e0f48869c471",
+  "oracle_sha256": "fb60bca851bffecb1d96d3c5c6bde3be6f7001124cc942cd6c0371aec6313c46"
+}

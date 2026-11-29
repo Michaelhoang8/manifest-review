@@ -1,0 +1,73 @@
+{
+  "schema": "manifest-review-browser-review/v1",
+  "recorded_utc": "2026-11-29T23:32:33.145305+00:00",
+  "status": "passed",
+  "reviewer": "Parent agent using actual CUA browser controls",
+  "url": "http://127.0.0.1:8912/",
+  "workflow": [
+    "Opened the retained actual readiness-failure operation: 39 observations, real ProgressDeadlineExceeded, two ready baseline Pods and one unready replacement.",
+    "Inspected a Pod runtime image/identity and the exact raw source observation.",
+    "Opened retained healthy-v2 recovery, v1 rollback and all five qualification cases.",
+    "Opened fixed-release controls, submitted v1 through the browser, and observed success at generation 22 with 11 observations over approximately 5.7 seconds.",
+    "Used the timeline keyboard: Home selected 1/11 and ArrowRight selected 2/11.",
+    "Saved both the retained failed-operation export and newly submitted v1 export through actual browser downloads.",
+    "Mobile requested 390x844: final innerWidth 390, document clientWidth 375 and scrollWidth 375; locally bundled fonts loaded.",
+    "Preserved static reviewer: Load sample then Review produced 17 checks with 6 requiring review. Final dark surfaces and readable contrast visually reviewed."
+  ],
+  "downloads": [
+    {
+      "status": "passed",
+      "scope": "Actual downloaded bytes compared to read-only SQLite operation and every exact event; independent hash-chain recomputation; no app helpers imported",
+      "file": "browser-operation.json",
+      "bytes": 23798528,
+      "sha256": "9d0e969e8231cad9a248b157f14bb3ea6f5afc46e1e123b2c3a4ff53ac3113a9",
+      "operation_id": "b21f8baa-1dfa-4a4b-aece-d551ec97025c",
+      "events": 44,
+      "observations": 39,
+      "chain_head": "53aafc4ddfed6b9e9eef9b4ea8c5433502812f0438a35bea4c3ce6877c3de4b1",
+      "database": "qualification-final.db"
+    },
+    {
+      "status": "passed",
+      "scope": "Actual downloaded bytes compared to read-only SQLite operation and every exact event; independent hash-chain recomputation; no app helpers imported",
+      "file": "browser-deploy-v1.json",
+      "bytes": 8097745,
+      "sha256": "c8c94e982b20517c1fef23aae38df84efc4441e79f89edf82b45a17b1744fa87",
+      "operation_id": "c0876154-a5b5-43c7-8108-d89026be7d56",
+      "events": 16,
+      "observations": 11,
+      "chain_head": "562d92f62d1a16e433f3ecbe49c7be297b912231aad3548296e8b99ac65574bf",
+      "database": "qualification-final.db"
+    }
+  ],
+  "console": {
+    "errors": [],
+    "warnings": [],
+    "scope": "Parent-observed main and legacy workflows"
+  },
+  "screenshots": {
+    "manifest": "../docs/screenshots/manifest.json",
+    "count": 10,
+    "method": "Actual application screenshots; decoded byte dimensions are retained in the manifest, including full-page desktop and mobile images."
+  },
+  "implementation": {
+    "model.py": "f89729330f307446d841aca54e3c931af33d05a6702c144350004672e08802c0",
+    "kube.py": "befcce84c84d7e15ad7de2d6c28cb6c20a4d8c8dd2e00f5ba505448c005d97e6",
+    "store.py": "759e5b0e6f26a18fce5b990c40fe66553f6eca3d07388018ab8932d05a3c8733",
+    "engine.py": "d07be42d907558c4add88a3d4ddf324e2b50848c97f16dd334a3265161bfe217"
+  },
+  "final_source_lf_sha256": {
+    "delivery/static/index.html": "bcc43b7047e076d0fc906ec1b7cb6d80f16da06501722650eb45ce92c2b7f9b5",
+    "delivery/static/app.js": "165dcd615856d53ef8342c2f910f34a86023de565480b17241ac8929b9e23b23",
+    "delivery/static/style.css": "e994ec05a9c033eb0f7683b58230ce9ab55a2ef7fd6c8633bceea3ab479859e8",
+    "delivery/static/legacy.css": "3cd6f05680992c8fa3aab3d2b6f686630d0cd27d36a841ae247d95d198d68321",
+    "delivery/http.py": "490124e1b2669590e900077ec3225bb457b46c3efb5387ffdde40f3f4181a881"
+  },
+  "capture_chronology": {
+    "desktop_css_sha256": "e358d2f9ff31bf5c8f462fed594b0a0b04fbc2988b2140f7d1b44930b0ce61ed",
+    "mobile_fix": "The unbroken ProgressDeadlineExceeded label caused 4px of page overflow. A single overflow-wrap:anywhere rule corrected it; parent remeasured zero overflow and replaced mobile.jpg. No blanket horizontal clipping.",
+    "legacy_fix": "Final legacy.jpg was replaced after explicit dark overrides for policy summary, select/file controls, code paths and status badges. Parent visually accepted the final image.",
+    "core": "Controller, ledger and app JavaScript remained frozen during capture."
+  },
+  "limits": "Local CUA workflow, not hosted Playwright, a device farm or production traffic. Local CUA cancellation was not exercised; the authored CI workflow tests cancellation when run. Sequential API reads and sampled HTTP responses do not prove continuous availability."
+}

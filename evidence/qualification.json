@@ -1,0 +1,190 @@
+{
+  "schema": "manifest-review-qualification/v1",
+  "executed_utc": "2026-11-29T23:24:02.466Z",
+  "environment": "win32",
+  "scope": "Actual single-node loopback Kubernetes and owned local observer process; sequential sampled API observations, not continuous uptime evidence",
+  "identity": {
+    "namespace": "manifest-review-study",
+    "namespace_uid": "2b62693f-8d52-4dee-a165-0639c2f4913d",
+    "api": "https://127.0.0.1:16912",
+    "context": "k3d-manifest-review-lab"
+  },
+  "implementation": {
+    "model.py": "f89729330f307446d841aca54e3c931af33d05a6702c144350004672e08802c0",
+    "kube.py": "befcce84c84d7e15ad7de2d6c28cb6c20a4d8c8dd2e00f5ba505448c005d97e6",
+    "store.py": "759e5b0e6f26a18fce5b990c40fe66553f6eca3d07388018ab8932d05a3c8733",
+    "engine.py": "d07be42d907558c4add88a3d4ddf324e2b50848c97f16dd334a3265161bfe217"
+  },
+  "images": {
+    "v1": {
+      "release": "v1",
+      "ready": true,
+      "source_sha256": "46e6a852302d846f2c71c7163c5046ba9b3c75fec8f9c5fd84306d35ada7c0d0",
+      "binary_sha256": "f218a7007c08d62469168df97169c523b221a42d90a464c36b79230d0ed964da",
+      "image_tag": "manifest-review-workload:46e6a852302d-v1",
+      "docker_image_id": "sha256:16fcd549eac5b05a63e9dcdd415d28c13fa48ccb9ec114d4abd10a70e2004a3c",
+      "config_digest": "sha256:eac70240a771ff4faea4d2f3d11d4d59e6c37c454adb331fac6a29d01bcf7bef",
+      "manifest_digest": "sha256:16fcd549eac5b05a63e9dcdd415d28c13fa48ccb9ec114d4abd10a70e2004a3c",
+      "image": "docker.io/library/manifest-review-workload@sha256:16fcd549eac5b05a63e9dcdd415d28c13fa48ccb9ec114d4abd10a70e2004a3c",
+      "go": "go version go1.27.4 windows/amd64"
+    },
+    "v2-unready": {
+      "release": "v2-unready",
+      "ready": false,
+      "source_sha256": "46e6a852302d846f2c71c7163c5046ba9b3c75fec8f9c5fd84306d35ada7c0d0",
+      "binary_sha256": "7301a296724262bf5f4a679cbb964e400ac6cd84b426ae68e04116634a20e875",
+      "image_tag": "manifest-review-workload:46e6a852302d-v2-unready",
+      "docker_image_id": "sha256:6905c9e1d15a9e89a255dce511d002970e191b8608dd5f7685c1c95bef982dc8",
+      "config_digest": "sha256:55c4f505475b9d38646a4ccd1dcc42764d80f457f3e2dde5cc7455fd2b0f0b39",
+      "manifest_digest": "sha256:6905c9e1d15a9e89a255dce511d002970e191b8608dd5f7685c1c95bef982dc8",
+      "image": "docker.io/library/manifest-review-workload@sha256:6905c9e1d15a9e89a255dce511d002970e191b8608dd5f7685c1c95bef982dc8",
+      "go": "go version go1.27.4 windows/amd64"
+    },
+    "v2": {
+      "release": "v2",
+      "ready": true,
+      "source_sha256": "46e6a852302d846f2c71c7163c5046ba9b3c75fec8f9c5fd84306d35ada7c0d0",
+      "binary_sha256": "370bdd071abe0a5cdf2a650ce55ca79fdc4fd8b431741cf9f760899a40a8ee23",
+      "image_tag": "manifest-review-workload:46e6a852302d-v2",
+      "docker_image_id": "sha256:799c6bebd5ca686c06cd329f9e937fa2fa6edb1e23152b900fdaf3ba1b6b7133",
+      "config_digest": "sha256:b33a7ab455e0fb9d06fdfbce8b7c555174968a6d5c7ad837f4acc0f69888fe15",
+      "manifest_digest": "sha256:799c6bebd5ca686c06cd329f9e937fa2fa6edb1e23152b900fdaf3ba1b6b7133",
+      "image": "docker.io/library/manifest-review-workload@sha256:799c6bebd5ca686c06cd329f9e937fa2fa6edb1e23152b900fdaf3ba1b6b7133",
+      "go": "go version go1.27.4 windows/amd64"
+    }
+  },
+  "isolation": {
+    "node_id": "bb3a82a133a0dce8ea7229d657c0cf578bc4cfce2494e45e98367f4b24b62291",
+    "name": "k3d-manifest-review-lab-server-0",
+    "memory_bytes": 2415919104,
+    "nano_cpus": 2000000000,
+    "ports": {
+      "6443/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "16912"
+        }
+      ]
+    },
+    "networks": [
+      "k3d-manifest-review-lab"
+    ],
+    "mounts": [
+      {
+        "type": "bind",
+        "name": null,
+        "destination": "/sys/devices/system/edac"
+      },
+      {
+        "type": "volume",
+        "name": "manifest-review-lab-logs",
+        "destination": "/var/log"
+      },
+      {
+        "type": "volume",
+        "name": "manifest-review-lab-cni",
+        "destination": "/var/lib/cni"
+      },
+      {
+        "type": "volume",
+        "name": "manifest-review-lab-state",
+        "destination": "/var/lib/rancher/k3s"
+      },
+      {
+        "type": "volume",
+        "name": "manifest-review-lab-kubelet",
+        "destination": "/var/lib/kubelet"
+      },
+      {
+        "type": "volume",
+        "name": "k3d-manifest-review-lab-images",
+        "destination": "/k3d/images"
+      },
+      {
+        "type": "bind",
+        "name": null,
+        "destination": "/proc/meminfo"
+      }
+    ],
+    "default_kubeconfig_unchanged": true,
+    "created_at": "2026-11-29T22:31:07.854271947Z"
+  },
+  "server_version": {
+    "major": "1",
+    "minor": "37",
+    "emulationMajor": "1",
+    "emulationMinor": "37",
+    "minCompatibilityMajor": "1",
+    "minCompatibilityMinor": "36",
+    "gitVersion": "v1.37.2+k3s1",
+    "gitCommit": "f6973cb850e9b245585363d15bde80904ac862fd",
+    "gitTreeState": "clean",
+    "buildDate": "2026-11-03T17:22:21Z",
+    "goVersion": "go1.26.10",
+    "compiler": "gc",
+    "platform": "linux/amd64"
+  },
+  "cases": [
+    {
+      "case": "baseline",
+      "operation_id": "79f02db4-85d7-4625-ad10-771794da9dd0",
+      "expected": "succeeded",
+      "actual": "succeeded",
+      "file": "baseline.json.gz",
+      "sha256": "aa872cc0cc1c8271b14e18a475a8f0dacbfc1e79f63e933a6ead8ed4582558a1",
+      "json_sha256": "7c18ceeffc7f3e521c0e586a0f4db1cdbda831bc6566d0ce08449a7194052ff7",
+      "bytes": 238718
+    },
+    {
+      "case": "readiness-failure",
+      "operation_id": "b21f8baa-1dfa-4a4b-aece-d551ec97025c",
+      "expected": "failed",
+      "actual": "failed",
+      "file": "readiness-failure.json.gz",
+      "sha256": "82d3a2e490bf9cada2b7f7404e0f93aad9ff14fc908ec94a8254028d59598576",
+      "json_sha256": "ea331fb81ac4a448f890a3d26a66c086238ba561b0df22d96f97a6a3281668d6",
+      "bytes": 807579
+    },
+    {
+      "case": "recovery",
+      "operation_id": "700cfae1-1975-4cef-a33d-24240715a4f2",
+      "expected": "succeeded",
+      "actual": "succeeded",
+      "file": "recovery.json.gz",
+      "sha256": "a4c6eb09e5a850b7dd673e20cf17bfa3ddf823426a7078b3a01821fa03686f74",
+      "json_sha256": "cc061494c5ef025ca6c7cff7e4cbe5bd1b9a5ccfb0083466d9776de53f843c47",
+      "bytes": 302664
+    },
+    {
+      "case": "rollback",
+      "operation_id": "d8499258-dabc-4696-b1e2-c7e9fe6ad1b5",
+      "expected": "succeeded",
+      "actual": "succeeded",
+      "file": "rollback.json.gz",
+      "sha256": "3017988b0bac78ae862b06f268566cd80b9c2b13ddafc952feed4ec9609c2b3e",
+      "json_sha256": "110d80b4ff7f6e900b51132a83868e33a7f83adf894eee7b2728bb16be0f773c",
+      "bytes": 250573
+    },
+    {
+      "case": "lost-ack-recovery",
+      "operation_id": "63a08904-ecfc-4f7c-9d5e-b778a2c554e9",
+      "expected": "succeeded",
+      "actual": "succeeded",
+      "killed_pid": 3480,
+      "exit_code": 1,
+      "concurrent_observer_rejected": true,
+      "applied_marker": {
+        "id": "63a08904-ecfc-4f7c-9d5e-b778a2c554e9",
+        "uid": "1b57a87b-1c75-410a-a965-afd4425f7587",
+        "generation": 21,
+        "pid": 3480
+      },
+      "generation_before_resume": 21,
+      "generation_after_resume": 21,
+      "file": "lost-ack-recovery.json.gz",
+      "sha256": "9f6b4744da7048762599a0dd102610e23dc0e297051a3b7eba5ed0505f2f4388",
+      "json_sha256": "73d026aeccc550bc2d470ff8e5ba9c7379bca4bcf207b584c1a39f392eada844",
+      "bytes": 238412
+    }
+  ]
+}

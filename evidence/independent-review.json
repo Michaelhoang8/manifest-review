@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-11-29T23:14:26.481019+00:00",
+  "reviewer": "independent event-platform agent",
+  "scope": [
+    "Read-only source review of durable intent, apply/resume, source/spec/UID/generation binding, writer lock and bounded ledger exports",
+    "Pure rollout_gate probe using AST-extracted ready_snapshot fixture; no Kubernetes imports or client calls"
+  ],
+  "execution": {
+    "before_fix": "Current generation 2 / observed generation 1 / applied generation 1 incorrectly returned succeeded",
+    "after_fix": [
+      "observing",
+      "Controller has not observed the requested generation"
+    ]
+  },
+  "finding": {
+    "issue": "Readiness could reuse status from the earlier applied generation after an external spec change/revert raised metadata.generation",
+    "resolution": "Engine now rejects any current generation differing from the applied generation. Pure gate requires observedGeneration to cover max(applied,current). Both focused regressions source-reviewed."
+  },
+  "reviewed_files": {
+    "delivery/model.py": "f89729330f307446d841aca54e3c931af33d05a6702c144350004672e08802c0",
+    "delivery/kube.py": "befcce84c84d7e15ad7de2d6c28cb6c20a4d8c8dd2e00f5ba505448c005d97e6",
+    "delivery/store.py": "759e5b0e6f26a18fce5b990c40fe66553f6eca3d07388018ab8932d05a3c8733",
+    "delivery/engine.py": "d07be42d907558c4add88a3d4ddf324e2b50848c97f16dd334a3265161bfe217",
+    "tests/test_delivery.py": "e4bf41db88d52b41bb2be9c6363030e7b3de77bc5ae2d4bab9ffe104c441ab74"
+  },
+  "remaining_material_findings": [],
+  "limits": "No live Kubernetes, DB, preview, controller, process or browser actions. Did not execute owner full suite or actual five-case qualification; those are separate evidence.",
+  "source_only_followups": [
+    {
+      "at": "2026-11-29T23:25:05.246525+00:00",
+      "scope": "Read only Store.cancel guard and its existing extended regression; no test, process, database, cluster or browser execution",
+      "change": "Store.cancel rejects an already requested cancellation even when the caller supplies its newly returned revision. The regression asserts a second revision-2 request conflicts, exactly one cancel-request event remains, and terminal cancellation still completes."
+    }
+  ]
+}
