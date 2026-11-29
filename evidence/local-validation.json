@@ -46,6 +46,14 @@
     "new_port_cases": 6,
     "status": "passed",
     "scope": "Executed local temporary tests and read-only inspection of owned Docker node; no cluster mutation or Linux hosted success claimed. Null/empty exposed ports are unbound; every actual configured/runtime publication must be exactly 127.0.0.1:16912 for 6443/tcp. PublishAllPorts is rejected.",
-    "hosted_failure": "46324043263 failed before workload initialization at overly strict Docker port representation equality; other four hosted core jobs passed. Raw Linux bindings were not retained in the initial failure log."
+    "hosted_failure": "Initial run46324043263 failed at strict dictionary equality. Follow-up46324735102 retained the concrete configured dictionary: a bare6443 key bound to127.0.0.1:16912. Docker nat.Port defaults an omitted protocol to TCP. The actual cause was this alias, not observed null entries."
+  },
+  "followup_bare_tcp_alias": {
+    "checked_utc": "2026-11-29T23:48:38.113884+00:00",
+    "executed_port_cases": 8,
+    "status": "passed",
+    "change": "Normalize only6443 to6443/tcp in configured and active maps. Reject duplicate aliases, UDP, wildcard/extra/wrong-port bindings and PublishAllPorts. Existing55-test/fullNode run was before this narrow follow-up; only8 focused tests rerun here.",
+    "primary_semantics_source": "https://github.com/docker/go-connections/blob/master/nat/nat.go",
+    "method": "Port.Proto and SplitProtoPort default an omitted protocol to tcp; primary source inspected2026-11-29."
   }
 }

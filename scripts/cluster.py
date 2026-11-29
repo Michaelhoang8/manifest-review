@@ -57,10 +57,20 @@ def verify_port_bindings(node):
     def published(value):
         if not isinstance(value, dict):
             raise ValueError("Port bindings must be an object")
-        # Linux Docker can retain exposed image ports as null or empty lists.
+        # Docker's nat.Port.Proto defaults an omitted protocol to TCP. k3d's
+        # hosted Linux configuration retained "6443"; Windows used "6443/tcp".
+        # Normalize only this known alias and reject collisions, even if unbound.
+        # https://github.com/docker/go-connections/blob/master/nat/nat.go
+        if "6443" in value and "6443/tcp" in value:
+            raise ValueError("Duplicate TCP API port aliases")
+        # Docker can retain exposed image ports as null or empty lists.
         # Neither representation publishes a host socket. Every nonempty binding
         # still has to match the exact one-port loopback-only contract below.
-        return {key: bindings for key, bindings in value.items() if bindings not in (None, [])}
+        return {
+            "6443/tcp" if key == "6443" else key: bindings
+            for key, bindings in value.items()
+            if bindings not in (None, [])
+        }
 
     configured = published(node["HostConfig"]["PortBindings"])
     if configured != expected:

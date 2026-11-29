@@ -307,8 +307,8 @@
     },
     {
       "file": "evidence/local-validation.json",
-      "bytes": 2239,
-      "sha256": "093c2c55e6f9cdf740dc334b38397f287e3bd00a0c978087eca3f7b8cc36471e",
+      "bytes": 2936,
+      "sha256": "0fa655f597a3ea6607a3ff0e1aa55387576dfce8ea5f4fbc43027a1e690a06d7",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -493,8 +493,8 @@
     },
     {
       "file": "scripts/cluster.py",
-      "bytes": 6910,
-      "sha256": "dbb47e02ea31149d52599b706fd7f8e1ffd396a9c6a15c36dd1eac9523e337ec",
+      "bytes": 7410,
+      "sha256": "e48bfd994825f0815ef545497bfc593b3218c03be99381ba03a622fff0bb6fa0",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -547,8 +547,8 @@
     },
     {
       "file": "tests/test_cluster.py",
-      "bytes": 2919,
-      "sha256": "70588cc3d8059e4ca972f4f7bc5d036b9f169cbda9ebf1bf2d6039571ace38da",
+      "bytes": 4024,
+      "sha256": "796282652f38fef027dc33aab67a3792e5e6bc016b21b21c553906ca34063b36",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
