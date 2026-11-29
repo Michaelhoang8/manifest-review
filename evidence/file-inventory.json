@@ -31,8 +31,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 6452,
-      "sha256": "3fa500217dc408f8688db183a1f0a0b1cb284b7fefbd00c20be7082bda5460c9",
+      "bytes": 6562,
+      "sha256": "99cb05f650eb05b79fd5efeac211edd6b4145b9759774b21b2cef58804cae2b9",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -307,8 +307,8 @@
     },
     {
       "file": "evidence/local-validation.json",
-      "bytes": 1520,
-      "sha256": "b3dfd36b257524079378162ddc5fd48545019c83ca7900551539c88adb64c700",
+      "bytes": 2239,
+      "sha256": "093c2c55e6f9cdf740dc334b38397f287e3bd00a0c978087eca3f7b8cc36471e",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -493,8 +493,8 @@
     },
     {
       "file": "scripts/cluster.py",
-      "bytes": 5564,
-      "sha256": "61b7fa85d609b9fa03377816ca6d193a2a80421de76058bf780b842a4e9b9cbd",
+      "bytes": 6910,
+      "sha256": "dbb47e02ea31149d52599b706fd7f8e1ffd396a9c6a15c36dd1eac9523e337ec",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -543,6 +543,12 @@
       "file": "tests/test_capabilities.py",
       "bytes": 1117,
       "sha256": "535cecc78cb6f17e55be619feee418627fa62cb5845197ab43746813f06a8c23",
+      "encoding": "UTF-8 text with LF line endings"
+    },
+    {
+      "file": "tests/test_cluster.py",
+      "bytes": 2919,
+      "sha256": "70588cc3d8059e4ca972f4f7bc5d036b9f169cbda9ebf1bf2d6039571ace38da",
       "encoding": "UTF-8 text with LF line endings"
     },
     {

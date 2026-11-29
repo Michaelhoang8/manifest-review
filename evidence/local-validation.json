@@ -38,5 +38,14 @@
   "regressions": [
     "Controller must observe the current generation; applied-generation drift is rejected.",
     "Repeated cancellation is rejected without adding a second cancel-request event."
-  ]
+  ],
+  "followup_port_isolation": {
+    "checked_utc": "2026-11-29T23:41:34.516708+00:00",
+    "python_tests": 55,
+    "node_tests": 11,
+    "new_port_cases": 6,
+    "status": "passed",
+    "scope": "Executed local temporary tests and read-only inspection of owned Docker node; no cluster mutation or Linux hosted success claimed. Null/empty exposed ports are unbound; every actual configured/runtime publication must be exactly 127.0.0.1:16912 for 6443/tcp. PublishAllPorts is rejected.",
+    "hosted_failure": "46324043263 failed before workload initialization at overly strict Docker port representation equality; other four hosted core jobs passed. Raw Linux bindings were not retained in the initial failure log."
+  }
 }

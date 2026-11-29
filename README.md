@@ -89,7 +89,7 @@ python scripts/reconcile.py
 
 The tests preserve the original review checks and add state-machine/concurrency, credential-boundary, actual loopback HTTP, corruption, and deferred-response regressions. Hosted CI is configured to build a fresh cluster, run the real failure/recovery qualification, and record a Chromium workflow with an actual saved export. Hosted execution results and the recording are retained only after the run completes.
 
-[Local validation](evidence/local-validation.json) records 49 passing Python cases and 11 passing Node cases. [Independent source review](evidence/independent-review.json) documents the controller-generation regression and the repeated-cancellation guard, with its narrower review scope stated separately from the actual cluster qualification.
+[Local validation](evidence/local-validation.json) records the initial 49 passing Python cases and 11 passing Node cases; the subsequent Docker port-isolation follow-up passes 55 Python cases and the same 11 Node cases. [Independent source review](evidence/independent-review.json) documents the controller-generation regression and the repeated-cancellation guard, with its narrower review scope stated separately from the actual cluster qualification.
 
 Two actual browser downloads were independently compared against every event and operation field in read-only SQLite: the [failed-rollout export verification](evidence/browser-export-verification.json) and the [browser-submitted v1 verification](evidence/browser-deploy-verification.json). Both hash chains also recompute exactly.
 

@@ -48,6 +48,30 @@ def inspect_owned():
     return node
 
 
+def verify_port_bindings(node):
+    """Validate published ports, not image declarations that Docker leaves unbound."""
+    expected = {"6443/tcp": [{"HostIp": "127.0.0.1", "HostPort": "16912"}]}
+    if node["HostConfig"].get("PublishAllPorts", False):
+        raise ValueError("PublishAllPorts must be disabled")
+
+    def published(value):
+        if not isinstance(value, dict):
+            raise ValueError("Port bindings must be an object")
+        # Linux Docker can retain exposed image ports as null or empty lists.
+        # Neither representation publishes a host socket. Every nonempty binding
+        # still has to match the exact one-port loopback-only contract below.
+        return {key: bindings for key, bindings in value.items() if bindings not in (None, [])}
+
+    configured = published(node["HostConfig"]["PortBindings"])
+    if configured != expected:
+        raise ValueError(f"Unexpected configured published ports: {configured!r}")
+    if node.get("State", {}).get("Running"):
+        active = published(node["NetworkSettings"]["Ports"])
+        if active != expected:
+            raise ValueError(f"Unexpected active published ports: {active!r}")
+    return configured
+
+
 def start():
     RUNTIME.mkdir(parents=True, exist_ok=True)
     before = default_hash()
@@ -116,15 +140,18 @@ def start():
     if default_hash() != before:
         raise SystemExit("Default kubeconfig changed; inspect before continuing")
     node = inspect_owned()
-    ports = node["HostConfig"]["PortBindings"]
-    if ports != {"6443/tcp": [{"HostIp": "127.0.0.1", "HostPort": "16912"}]}:
-        raise SystemExit("Unexpected exposed ports")
+    try:
+        ports = verify_port_bindings(node)
+    except (KeyError, ValueError) as error:
+        raise SystemExit(f"Port isolation check failed: {error}") from error
     record = {
         "node_id": node["Id"],
         "name": NODE,
         "memory_bytes": node["HostConfig"]["Memory"],
         "nano_cpus": node["HostConfig"]["NanoCpus"],
         "ports": ports,
+        "docker_configured_port_bindings": node["HostConfig"]["PortBindings"],
+        "docker_active_port_bindings": node["NetworkSettings"].get("Ports"),
         "networks": list(node["NetworkSettings"]["Networks"]),
         "mounts": [
             {"type": x["Type"], "name": x.get("Name"), "destination": x["Destination"]}
