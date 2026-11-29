@@ -7,8 +7,8 @@
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 140,
-      "sha256": "8256fc8e10b47db1ade6b50df8e8050acb59fc16680116d6f24c2cc8a9ba04b1",
+      "bytes": 161,
+      "sha256": "33f12099ffc01b416a7c8f2864621ecfb1a8f13471c51ea841ca5b3dfd012f20",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -31,8 +31,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 6562,
-      "sha256": "99cb05f650eb05b79fd5efeac211edd6b4145b9759774b21b2cef58804cae2b9",
+      "bytes": 7376,
+      "sha256": "8a2046d25d3eab0913500b847ec6266377200d70e8779cb79fe331873d9460f1",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -147,6 +147,12 @@
       "file": "docs/ARCHITECTURE.md",
       "bytes": 5472,
       "sha256": "7edf8da49e387cd6f3a79825611171979e4259a879150d97652581e8441a8799",
+      "encoding": "UTF-8 text with LF line endings"
+    },
+    {
+      "file": "docs/CI.md",
+      "bytes": 3747,
+      "sha256": "e1fefcce7125873240abf678a7b13796a0af5f37635ff21dcd157335a42771ff",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -292,6 +298,114 @@
       "bytes": 4615,
       "sha256": "59fb7fa413be981f42ee5c01215953edb92ef6ac7529e817e84ea5cf4e4d36e5",
       "encoding": "UTF-8 text with LF line endings"
+    },
+    {
+      "file": "evidence/ci/baseline.json.gz",
+      "bytes": 15357,
+      "sha256": "b32cf308cbcab076710e5a2580f2269865d29d5f1e7704473c7bb43a20fa5033",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/browser-export.json",
+      "bytes": 5506753,
+      "sha256": "99cffc1c85d091a6f8f013efae336548fad5e4489619aa2a03d8a56d845ae16c",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/cancelled-observation.png",
+      "bytes": 115015,
+      "sha256": "c9261f21a0c9242339652d2df0d6e13b2dbf0c093f668996ecac8c052da7e942",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/media.json",
+      "bytes": 1214,
+      "sha256": "e92b7c4131edb82e29da7eee70d1178636893d0206d39d20dd2ef45c8bef29d3",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/mobile.png",
+      "bytes": 123228,
+      "sha256": "06be1e36cd9ecb7d07e3e7080e0038c1d01f5b3c7c1c304642e48c57bef4e4e0",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/qualification.png",
+      "bytes": 121039,
+      "sha256": "c791dc6db1886e583cc35be5a1997138e7270572be83361cc1acc4058f486f2f",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/readiness-failure.png",
+      "bytes": 113437,
+      "sha256": "2c8246d7ff1b805587682c82ba58416f5a9bc3827d1f3009f85b5742856c66e6",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/server.log",
+      "bytes": 64,
+      "sha256": "ebdaeb7a3671443d87db192b8a62b769b58e6c0a67954b87748bd6b58291b6e3",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/workflow.json",
+      "bytes": 1319,
+      "sha256": "353f0815bce71a1624274a5865a1f85e9fe8766419b848cd71815b582a358042",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/workflow.mp4",
+      "bytes": 870451,
+      "sha256": "aadfdb5c6a5ed0c2f7e985c1f051216842829ba4b84db40faa435f39d05d69cd",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/browser/workflow.webm",
+      "bytes": 1124138,
+      "sha256": "212ead983115cba14960b03470a78ec53a3350ba3266f3c19d49632c13436a8c",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/independent-reconciliation.json",
+      "bytes": 3031,
+      "sha256": "320078cd1172256422ceff0c5084aaf454ff7f4179c5ce567506732ac119a173",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/lost-ack-recovery.json.gz",
+      "bytes": 91973,
+      "sha256": "dda7cb81902cbad479aa0d20e4ffbe51b8eb720bfb8775bad8c3760eb7cbcf4d",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/qualification.json",
+      "bytes": 7709,
+      "sha256": "8d06d9f47ecbfe3b18d00fff33897db64bd2c8b647071784b6bbfd2a887f6cca",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/readiness-failure.json.gz",
+      "bytes": 171967,
+      "sha256": "35b53cbb2dbd519ba4139f3fb621cfcab4703cb44ea3ed7781353feb3bfec4a2",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/recovery.json.gz",
+      "bytes": 58986,
+      "sha256": "9d9381ad11dc56d776e6cabb2b10b4e37228522253c5c7286f97047533c4c246",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/rollback.json.gz",
+      "bytes": 64918,
+      "sha256": "e5041c6e73f1722e3a442899486f583437f93c032979a71462891f43a7669cfd",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/run.json",
+      "bytes": 26896,
+      "sha256": "9bedc4f1ed0a274a950d0f6353c328a56bf9c444dd89013a4587ec5d4667ae71",
+      "encoding": "exact bytes"
     },
     {
       "file": "evidence/independent-reconciliation.json",
@@ -511,8 +625,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 4968,
-      "sha256": "ccc49f365572467fbf8cbda9e5315c771cdb98c31ab099fceccfc7244fe41480",
+      "bytes": 5003,
+      "sha256": "76d250cf85e725cf2091178e08f08bffdd5d7289352a0c97fa12e76d87ba7c50",
       "encoding": "UTF-8 text with LF line endings"
     },
     {

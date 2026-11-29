@@ -1,0 +1,30 @@
+{
+  "executed_utc": "2026-11-29T23:51:52Z",
+  "status": "passed",
+  "checks": [
+    "Actual failed rollout: two ready baseline Pods and one unready replacement",
+    "Pod identity and source event inspectors expose actual evidence",
+    "Scrubber selects first and latest observations",
+    "Actual saved browser export exactly matches the operation and hash chain",
+    "Live controlled rollout stops local observation without automatic rollback",
+    "Actual UI delivery restores v1 after cancellation",
+    "390px layout has no page overflow and both fonts load",
+    "Preserved static manifest review runs",
+    "Separate controlled response renders HTML-looking Pod text without execution"
+  ],
+  "unexpected_js_errors": [],
+  "screenshots": [
+    "readiness-failure.png",
+    "qualification.png",
+    "cancelled-observation.png",
+    "mobile.png"
+  ],
+  "source_sha": "0a6895bb8af25968a192024d3f42141d5b3d58fd",
+  "run_url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051",
+  "recording": {
+    "file": "workflow.webm",
+    "sha256": "212ead983115cba14960b03470a78ec53a3350ba3266f3c19d49632c13436a8c",
+    "bytes": 1124138
+  },
+  "scope": "Actual Chromium/local Kubernetes workflow. Separate nonrecorded response fixture tests text rendering. No real-device or production coverage."
+}

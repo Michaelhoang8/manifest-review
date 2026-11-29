@@ -95,7 +95,7 @@ def main():
             ".mp4",
             ".gz",
             ".ttf",
-        } or name.endswith("OFL.txt")
+        } or name.endswith("OFL.txt") or name.startswith("evidence/ci/")
         canonical = raw if binary else raw.replace(b"\r\n", b"\n")
         entries.append(
             {

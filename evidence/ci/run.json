@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "scope": "Original actual hosted qualification and browser artifacts, copied without modification. Reconciliation independently repeated after download; all fields match except its new check timestamp. Local pre-existing evidence included in the GitHub artifact is not presented as hosted execution.",
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-11-29T23:49:24Z",
+    "databaseId": 46325372051,
+    "headSha": "0a6895bb8af25968a192024d3f42141d5b3d58fd",
+    "jobs": [
+      {
+        "completedAt": "2026-11-29T23:51:59Z",
+        "conclusion": "success",
+        "databaseId": 141542810743,
+        "name": "Actual Kubernetes delivery and browser",
+        "startedAt": "2026-11-29T23:49:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:49:30Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:49:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:34Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:49:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:34Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-11-29T23:49:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:37Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-go@v5",
+            "number": 4,
+            "startedAt": "2026-11-29T23:49:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:52Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-lock.txt playwright==1.58.0",
+            "number": 5,
+            "startedAt": "2026-11-29T23:49:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:27Z",
+            "conclusion": "success",
+            "name": "Run python -m playwright install --with-deps chromium",
+            "number": 6,
+            "startedAt": "2026-11-29T23:49:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:27Z",
+            "conclusion": "success",
+            "name": "Run python scripts/bootstrap_tools.py",
+            "number": 7,
+            "startedAt": "2026-11-29T23:50:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:39Z",
+            "conclusion": "success",
+            "name": "Run python scripts/cluster.py start",
+            "number": 8,
+            "startedAt": "2026-11-29T23:50:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:01Z",
+            "conclusion": "success",
+            "name": "Run python scripts/build_workload.py",
+            "number": 9,
+            "startedAt": "2026-11-29T23:50:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:01Z",
+            "conclusion": "success",
+            "name": "Run python scripts/delivery.py initialize",
+            "number": 10,
+            "startedAt": "2026-11-29T23:51:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:38Z",
+            "conclusion": "success",
+            "name": "Run python scripts/qualify.py",
+            "number": 11,
+            "startedAt": "2026-11-29T23:51:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:38Z",
+            "conclusion": "success",
+            "name": "Run python scripts/reconcile.py",
+            "number": 12,
+            "startedAt": "2026-11-29T23:51:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:52Z",
+            "conclusion": "success",
+            "name": "Run python scripts/verify_browser.py",
+            "number": 13,
+            "startedAt": "2026-11-29T23:51:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:53Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 14,
+            "startedAt": "2026-11-29T23:51:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:58Z",
+            "conclusion": "success",
+            "name": "Stop only the owned cluster",
+            "number": 15,
+            "startedAt": "2026-11-29T23:51:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@v5",
+            "number": 28,
+            "startedAt": "2026-11-29T23:51:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 29,
+            "startedAt": "2026-11-29T23:51:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 30,
+            "startedAt": "2026-11-29T23:51:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:51:58Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 31,
+            "startedAt": "2026-11-29T23:51:58Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051/job/141542810743"
+      },
+      {
+        "completedAt": "2026-11-29T23:50:19Z",
+        "conclusion": "success",
+        "databaseId": 141542810878,
+        "name": "windows-latest / Python 3.13",
+        "startedAt": "2026-11-29T23:49:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:49:28Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:49:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:33Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:49:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:33Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-11-29T23:49:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:58Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-lock.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T23:49:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:09Z",
+            "conclusion": "success",
+            "name": "Run python -m unittest discover -s tests -v",
+            "number": 5,
+            "startedAt": "2026-11-29T23:49:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:14Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 6,
+            "startedAt": "2026-11-29T23:50:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:14Z",
+            "conclusion": "success",
+            "name": "Run node --test",
+            "number": 7,
+            "startedAt": "2026-11-29T23:50:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:15Z",
+            "conclusion": "success",
+            "name": "Run python check_js.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:50:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:15Z",
+            "conclusion": "success",
+            "name": "Run node --check delivery/static/app.js",
+            "number": 9,
+            "startedAt": "2026-11-29T23:50:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:16Z",
+            "conclusion": "success",
+            "name": "Run python scripts/reconcile.py",
+            "number": 10,
+            "startedAt": "2026-11-29T23:50:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:16Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:50:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:16Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 19,
+            "startedAt": "2026-11-29T23:50:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:18Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "startedAt": "2026-11-29T23:50:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:18Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-29T23:50:18Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051/job/141542810878"
+      },
+      {
+        "completedAt": "2026-11-29T23:50:08Z",
+        "conclusion": "success",
+        "databaseId": 141542810940,
+        "name": "ubuntu-24.04 / Python 3.11",
+        "startedAt": "2026-11-29T23:49:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:49:35Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:49:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:39Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:49:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:39Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-11-29T23:49:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:53Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-lock.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T23:49:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:02Z",
+            "conclusion": "success",
+            "name": "Run python -m unittest discover -s tests -v",
+            "number": 5,
+            "startedAt": "2026-11-29T23:49:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:05Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 6,
+            "startedAt": "2026-11-29T23:50:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:06Z",
+            "conclusion": "success",
+            "name": "Run node --test",
+            "number": 7,
+            "startedAt": "2026-11-29T23:50:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:06Z",
+            "conclusion": "success",
+            "name": "Run python check_js.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:50:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:06Z",
+            "conclusion": "success",
+            "name": "Run node --check delivery/static/app.js",
+            "number": 9,
+            "startedAt": "2026-11-29T23:50:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:06Z",
+            "conclusion": "success",
+            "name": "Run python scripts/reconcile.py",
+            "number": 10,
+            "startedAt": "2026-11-29T23:50:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:50:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 19,
+            "startedAt": "2026-11-29T23:50:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "startedAt": "2026-11-29T23:50:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:07Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-29T23:50:07Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051/job/141542810940"
+      },
+      {
+        "completedAt": "2026-11-29T23:49:59Z",
+        "conclusion": "success",
+        "databaseId": 141542810993,
+        "name": "ubuntu-24.04 / Python 3.12",
+        "startedAt": "2026-11-29T23:49:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:49:28Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:49:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:49:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:30Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-11-29T23:49:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:46Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-lock.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T23:49:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:55Z",
+            "conclusion": "success",
+            "name": "Run python -m unittest discover -s tests -v",
+            "number": 5,
+            "startedAt": "2026-11-29T23:49:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:56Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 6,
+            "startedAt": "2026-11-29T23:49:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:56Z",
+            "conclusion": "success",
+            "name": "Run node --test",
+            "number": 7,
+            "startedAt": "2026-11-29T23:49:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:56Z",
+            "conclusion": "success",
+            "name": "Run python check_js.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:49:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:56Z",
+            "conclusion": "success",
+            "name": "Run node --check delivery/static/app.js",
+            "number": 9,
+            "startedAt": "2026-11-29T23:49:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:57Z",
+            "conclusion": "success",
+            "name": "Run python scripts/reconcile.py",
+            "number": 10,
+            "startedAt": "2026-11-29T23:49:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:57Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:49:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:57Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 19,
+            "startedAt": "2026-11-29T23:49:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "startedAt": "2026-11-29T23:49:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:58Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-29T23:49:58Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051/job/141542810993"
+      },
+      {
+        "completedAt": "2026-11-29T23:50:05Z",
+        "conclusion": "success",
+        "databaseId": 141542811071,
+        "name": "ubuntu-24.04 / Python 3.13",
+        "startedAt": "2026-11-29T23:49:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:49:30Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:49:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:35Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:49:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:36Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-11-29T23:49:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:48Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-lock.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T23:49:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:55Z",
+            "conclusion": "success",
+            "name": "Run python -m unittest discover -s tests -v",
+            "number": 5,
+            "startedAt": "2026-11-29T23:49:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:59Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 6,
+            "startedAt": "2026-11-29T23:49:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:49:59Z",
+            "conclusion": "success",
+            "name": "Run node --test",
+            "number": 7,
+            "startedAt": "2026-11-29T23:49:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Run python check_js.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:49:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Run node --check delivery/static/app.js",
+            "number": 9,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Run python scripts/reconcile.py",
+            "number": 10,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 19,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:00Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:50:01Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-29T23:50:00Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051/job/141542811071"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-11-29T23:52:00Z",
+    "url": "https://github.com/Michaelhoang8/manifest-review/actions/runs/46325372051"
+  },
+  "artifacts": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15336150599,
+        "node_id": "MDg6QXJ0aWZhY3QxNTMzNjE1MDU5OQ==",
+        "name": "actual-cluster-and-browser-evidence",
+        "size_in_bytes": 3562738,
+        "url": "https://api.github.com/repos/Michaelhoang8/manifest-review/actions/artifacts/15336150599",
+        "archive_download_url": "https://api.github.com/repos/Michaelhoang8/manifest-review/actions/artifacts/15336150599/zip",
+        "expired": false,
+        "digest": "sha256:993d04bd7c713b47d352bdd29df890c9425fe53a4c48e82f4343c33d27ce23ff",
+        "created_at": "2026-11-29T23:51:53Z",
+        "updated_at": "2026-11-29T23:51:53Z",
+        "expires_at": "2026-12-13T23:51:52Z",
+        "workflow_run": {
+          "id": 46325372051,
+          "repository_id": 1454647170,
+          "head_repository_id": 1454647170,
+          "head_branch": "main",
+          "head_sha": "0a6895bb8af25968a192024d3f42141d5b3d58fd"
+        }
+      }
+    ]
+  },
+  "retained_files": [
+    {
+      "file": "evidence/ci/qualification.json",
+      "bytes": 7709,
+      "sha256": "8d06d9f47ecbfe3b18d00fff33897db64bd2c8b647071784b6bbfd2a887f6cca"
+    },
+    {
+      "file": "evidence/ci/independent-reconciliation.json",
+      "bytes": 3031,
+      "sha256": "320078cd1172256422ceff0c5084aaf454ff7f4179c5ce567506732ac119a173"
+    },
+    {
+      "file": "evidence/ci/baseline.json.gz",
+      "bytes": 15357,
+      "sha256": "b32cf308cbcab076710e5a2580f2269865d29d5f1e7704473c7bb43a20fa5033"
+    },
+    {
+      "file": "evidence/ci/readiness-failure.json.gz",
+      "bytes": 171967,
+      "sha256": "35b53cbb2dbd519ba4139f3fb621cfcab4703cb44ea3ed7781353feb3bfec4a2"
+    },
+    {
+      "file": "evidence/ci/recovery.json.gz",
+      "bytes": 58986,
+      "sha256": "9d9381ad11dc56d776e6cabb2b10b4e37228522253c5c7286f97047533c4c246"
+    },
+    {
+      "file": "evidence/ci/rollback.json.gz",
+      "bytes": 64918,
+      "sha256": "e5041c6e73f1722e3a442899486f583437f93c032979a71462891f43a7669cfd"
+    },
+    {
+      "file": "evidence/ci/lost-ack-recovery.json.gz",
+      "bytes": 91973,
+      "sha256": "dda7cb81902cbad479aa0d20e4ffbe51b8eb720bfb8775bad8c3760eb7cbcf4d"
+    },
+    {
+      "file": "evidence/ci/browser/browser-export.json",
+      "bytes": 5506753,
+      "sha256": "99cffc1c85d091a6f8f013efae336548fad5e4489619aa2a03d8a56d845ae16c"
+    },
+    {
+      "file": "evidence/ci/browser/cancelled-observation.png",
+      "bytes": 115015,
+      "sha256": "c9261f21a0c9242339652d2df0d6e13b2dbf0c093f668996ecac8c052da7e942"
+    },
+    {
+      "file": "evidence/ci/browser/mobile.png",
+      "bytes": 123228,
+      "sha256": "06be1e36cd9ecb7d07e3e7080e0038c1d01f5b3c7c1c304642e48c57bef4e4e0"
+    },
+    {
+      "file": "evidence/ci/browser/qualification.png",
+      "bytes": 121039,
+      "sha256": "c791dc6db1886e583cc35be5a1997138e7270572be83361cc1acc4058f486f2f"
+    },
+    {
+      "file": "evidence/ci/browser/readiness-failure.png",
+      "bytes": 113437,
+      "sha256": "2c8246d7ff1b805587682c82ba58416f5a9bc3827d1f3009f85b5742856c66e6"
+    },
+    {
+      "file": "evidence/ci/browser/server.log",
+      "bytes": 64,
+      "sha256": "ebdaeb7a3671443d87db192b8a62b769b58e6c0a67954b87748bd6b58291b6e3"
+    },
+    {
+      "file": "evidence/ci/browser/workflow.json",
+      "bytes": 1319,
+      "sha256": "353f0815bce71a1624274a5865a1f85e9fe8766419b848cd71815b582a358042"
+    },
+    {
+      "file": "evidence/ci/browser/workflow.webm",
+      "bytes": 1124138,
+      "sha256": "212ead983115cba14960b03470a78ec53a3350ba3266f3c19d49632c13436a8c"
+    }
+  ],
+  "rechecked_cases": 5,
+  "observations": 74,
+  "successful_http_samples": 72,
+  "failed_http_samples": 2
+}

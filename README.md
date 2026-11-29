@@ -87,9 +87,24 @@ node --check delivery/static/app.js
 python scripts/reconcile.py
 ```
 
-The tests preserve the original review checks and add state-machine/concurrency, credential-boundary, actual loopback HTTP, corruption, and deferred-response regressions. Hosted CI is configured to build a fresh cluster, run the real failure/recovery qualification, and record a Chromium workflow with an actual saved export. Hosted execution results and the recording are retained only after the run completes.
+The tests preserve the original review checks and add state-machine/concurrency, credential-boundary, actual loopback HTTP, corruption, and deferred-response regressions. Hosted CI passed all five jobs, including a fresh Kubernetes cluster, real failure/recovery qualification, and a recorded Chromium workflow with an actual saved export. [The retained hosted evidence](docs/CI.md) identifies the tested commit, preserves the original artifacts, and explains two earlier failed isolation checks.
 
-[Local validation](evidence/local-validation.json) records the initial 49 passing Python cases and 11 passing Node cases; the subsequent Docker port-isolation follow-up passes 55 Python cases and the same 11 Node cases. [Independent source review](evidence/independent-review.json) documents the controller-generation regression and the repeated-cancellation guard, with its narrower review scope stated separately from the actual cluster qualification.
+[Local validation](evidence/local-validation.json) records the initial 49 passing Python cases and 11 passing Node cases. After the Docker port-isolation regressions, hosted Linux Python 3.11–3.13 and Windows Python 3.13 each pass **57 Python cases and 11 Node cases**. [Independent source review](evidence/independent-review.json) documents the controller-generation regression and the repeated-cancellation guard, with its narrower review scope stated separately from the actual cluster qualification.
+
+The actual hosted browser workflow is available as [MP4](evidence/ci/browser/workflow.mp4) and [original WebM](evidence/ci/browser/workflow.webm), lasting 10.68 seconds. It includes an observation cancellation followed by a separate v1 deployment. These additional screenshots come from that run:
+
+<details>
+<summary>Hosted Kubernetes workflow captures</summary>
+
+![Hosted readiness failure](evidence/ci/browser/readiness-failure.png)
+
+![Hosted five-case qualification](evidence/ci/browser/qualification.png)
+
+![Actual cancellation of local observation](evidence/ci/browser/cancelled-observation.png)
+
+![Hosted mobile rollout view](evidence/ci/browser/mobile.png)
+
+</details>
 
 Two actual browser downloads were independently compared against every event and operation field in read-only SQLite: the [failed-rollout export verification](evidence/browser-export-verification.json) and the [browser-submitted v1 verification](evidence/browser-deploy-verification.json). Both hash chains also recompute exactly.
 

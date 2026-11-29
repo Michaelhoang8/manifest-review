@@ -5,4 +5,5 @@
 *.mp4 -text
 *.gz -text
 *.ttf -text
+evidence/ci/** -text
 delivery/static/fonts/*OFL.txt -text -whitespace

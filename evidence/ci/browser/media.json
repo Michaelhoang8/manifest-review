@@ -1,0 +1,47 @@
+{
+  "source": "Actual hosted Chromium workflow, run 46325372051, commit 0a6895bb8af25968a192024d3f42141d5b3d58fd",
+  "original": "workflow.webm",
+  "conversion": "FFmpeg libx264 CRF 23, yuv420p, faststart, no audio; no cuts or replacement frames",
+  "files": [
+    {
+      "file": "workflow.webm",
+      "bytes": 1124138,
+      "sha256": "212ead983115cba14960b03470a78ec53a3350ba3266f3c19d49632c13436a8c",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "vp8",
+            "width": 1440,
+            "height": 1000,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "10.680000",
+          "size": "1124138"
+        }
+      }
+    },
+    {
+      "file": "workflow.mp4",
+      "bytes": 870451,
+      "sha256": "aadfdb5c6a5ed0c2f7e985c1f051216842829ba4b84db40faa435f39d05d69cd",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1440,
+            "height": 1000,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "10.680000",
+          "size": "870451"
+        }
+      }
+    }
+  ]
+}
