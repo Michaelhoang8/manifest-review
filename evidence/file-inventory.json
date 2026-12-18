@@ -156,12 +156,6 @@
       "encoding": "UTF-8 text with LF line endings"
     },
     {
-      "file": "docs/INTERVIEW.md",
-      "bytes": 3887,
-      "sha256": "34f2c5ca8128e6c500f722791664a46cc5539d3136ef54c1cc5bb5b69b7a2747",
-      "encoding": "UTF-8 text with LF line endings"
-    },
-    {
       "file": "docs/LEGACY.md",
       "bytes": 2524,
       "sha256": "5b4fc5991d215e9bbcfaa36d2812f2423eed4fb4b3e7ecefb8b1bc36dfe47331",
@@ -190,12 +184,6 @@
       "bytes": 160566,
       "sha256": "485e6054b884865c037c947147feaaf8d1043edb1e3cc9e1014f427433365b87",
       "encoding": "exact bytes"
-    },
-    {
-      "file": "docs/job-source.json",
-      "bytes": 2182,
-      "sha256": "66a6a01f4529fd84da12b5f7d4f30e65d195d121d869e223fb8df5be63e80e1b",
-      "encoding": "UTF-8 text with LF line endings"
     },
     {
       "file": "docs/screenshots/browser-deployment.jpg",

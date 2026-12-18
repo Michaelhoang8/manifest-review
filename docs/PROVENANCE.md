@@ -2,8 +2,6 @@
 
 ## Job reference
 
-[Affirm — Software Engineer I, Backend (Continuous Delivery)](https://job-boards.greenhouse.io/affirm/jobs/8181185003), Remote Canada. The official employer body and application form were verified on 2026-11-29. Its API first-published timestamp is 2026-11-12. [job-source.json](job-source.json) retains the source URL, API snapshot hash, concise requirement mapping and scope limits. No employer was contacted.
-
 ## Runtime
 
 [cluster/pins.json](../cluster/pins.json) pins k3d 5.9.0, its release checksum file, K3s 1.37.2+k3s1 Linux amd64 image digest and the k3d-tools helper image digest. The bootstrap verifies the official binary checksum. [K3s requirements](https://docs.k3s.io/installation/requirements) informed the two-core/2304 MiB budget. [k3d creation flags](https://k3d.io/stable/usage/commands/k3d_cluster_create/) and the downloaded binary's help were checked for private kubeconfig and no-load-balancer behavior. [Kubernetes Deployment documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) defines controller revision/readiness/deadline behavior.

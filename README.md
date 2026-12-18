@@ -2,8 +2,6 @@
 
 A Kubernetes rollout workbench with real controller observations, source-bound workload images, durable delivery intents, and recovery after a lost API acknowledgement.
 
-Built around the responsibilities in [Affirm's Software Engineer I, Backend — Continuous Delivery posting](https://job-boards.greenhouse.io/affirm/jobs/8181185003), Remote Canada, first published November 12, 2026. This is an independent local project; it does not access Affirm infrastructure.
-
 ![Actual failed readiness rollout, retained Pod states and sampled responses](docs/screenshots/rollout-failure.jpg)
 
 <details>
@@ -110,7 +108,7 @@ Two actual browser downloads were independently compared against every event and
 
 ## Design and limits
 
-[Architecture and state machine](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Sources and licenses](docs/PROVENANCE.md) · [Job mapping](docs/job-source.json)
+[Architecture and state machine](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Sources and licenses](docs/PROVENANCE.md)
 
 This is one local writer coordinating one bounded namespace. It does not implement distributed consensus, multi-cluster delivery, production authentication, artifact attestation or a replacement Kubernetes controller. The deliberate unready workload keeps liveness healthy. Cancellation stops observation; rollback is a separate explicit action.
 
