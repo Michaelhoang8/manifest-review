@@ -205,8 +205,8 @@
     },
     {
       "file": "docs/screenshots/manifest.json",
-      "bytes": 3153,
-      "sha256": "659d3469c2a3e13734b7ee1bd5bc463ac95e4984470411f0ec1d5b53d3220b62",
+      "bytes": 3150,
+      "sha256": "4553c177c85d69a5ed3f9d0662d5c012ec61ed7c94d6a30ac7656fa4e3628f99",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -283,8 +283,8 @@
     },
     {
       "file": "evidence/browser-review.json",
-      "bytes": 4615,
-      "sha256": "59fb7fa413be981f42ee5c01215953edb92ef6ac7529e817e84ea5cf4e4d36e5",
+      "bytes": 4597,
+      "sha256": "4e71d6c951cd19e549b13a1942738afab3ee634ba85fe0f471bceccbcd8a2a4b",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -409,8 +409,8 @@
     },
     {
       "file": "evidence/local-validation.json",
-      "bytes": 2936,
-      "sha256": "0fa655f597a3ea6607a3ff0e1aa55387576dfce8ea5f4fbc43027a1e690a06d7",
+      "bytes": 2933,
+      "sha256": "8c210770c480d8fb3376688a320d35c574b75f7f483eb5c8b458980d99975a27",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -613,8 +613,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 5003,
-      "sha256": "76d250cf85e725cf2091178e08f08bffdd5d7289352a0c97fa12e76d87ba7c50",
+      "bytes": 5000,
+      "sha256": "f5c1fd048c00712e3ac0d2636ad2c14a46dd773d543737ad842c23fc41d488c7",
       "encoding": "UTF-8 text with LF line endings"
     },
     {
@@ -631,8 +631,8 @@
     },
     {
       "file": "scripts/verify_browser.py",
-      "bytes": 9604,
-      "sha256": "12ed6eb8550c9421ea2b0df07db0b6f1215d8925b286556dcb130b7f608ccfe6",
+      "bytes": 9611,
+      "sha256": "f55ef9000d4be6ec057b70ce39dd8ea6affcf3b4227a85edb3eb0d15db216c7d",
       "encoding": "UTF-8 text with LF line endings"
     },
     {

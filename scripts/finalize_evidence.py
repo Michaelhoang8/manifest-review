@@ -54,7 +54,7 @@ def main():
         (directory / "manifest.json").write_text(
             json.dumps(
                 {
-                    "capture_method": "Actual running application, parent CUA review; dimensions below are decoded image dimensions, not assumed requested viewports",
+                    "capture_method": "Actual running application, browser review; dimensions below are decoded image dimensions, not assumed requested viewports",
                     "screenshots": captures,
                 },
                 indent=2,

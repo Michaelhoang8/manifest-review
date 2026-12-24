@@ -1,4 +1,4 @@
-"""Hosted CI browser workflow; local interactive QA is separately performed through CUA."""
+"""Hosted CI browser workflow; local interactive QA is separately performed in a local browser."""
 
 import hashlib
 import json

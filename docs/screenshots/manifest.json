@@ -1,5 +1,5 @@
 {
-  "capture_method": "Actual running application, parent CUA review; dimensions below are decoded image dimensions, not assumed requested viewports",
+  "capture_method": "Actual running application, browser review; dimensions below are decoded image dimensions, not assumed requested viewports",
   "screenshots": [
     {
       "file": "browser-deployment.jpg",

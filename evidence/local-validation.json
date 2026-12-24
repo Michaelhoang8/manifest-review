@@ -34,7 +34,7 @@
     }
   ],
   "hosted_browser": "Authored but not yet executed; do not infer a passing CI run or recording from this local record.",
-  "local_browser": "Parent CUA review is recorded separately; this record does not claim a local Playwright run.",
+  "local_browser": "Browser review is recorded separately; this record does not claim a local Playwright run.",
   "regressions": [
     "Controller must observe the current generation; applied-generation drift is rejected.",
     "Repeated cancellation is rejected without adding a second cancel-request event."

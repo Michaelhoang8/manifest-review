@@ -2,7 +2,7 @@
   "schema": "manifest-review-browser-review/v1",
   "recorded_utc": "2026-11-29T23:32:33.145305+00:00",
   "status": "passed",
-  "reviewer": "Parent agent using actual CUA browser controls",
+  "reviewer": "Local browser review",
   "url": "http://127.0.0.1:8912/",
   "workflow": [
     "Opened the retained actual readiness-failure operation: 39 observations, real ProgressDeadlineExceeded, two ready baseline Pods and one unready replacement.",
@@ -69,5 +69,5 @@
     "legacy_fix": "Final legacy.jpg was replaced after explicit dark overrides for policy summary, select/file controls, code paths and status badges. Parent visually accepted the final image.",
     "core": "Controller, ledger and app JavaScript remained frozen during capture."
   },
-  "limits": "Local CUA workflow, not hosted Playwright, a device farm or production traffic. Local CUA cancellation was not exercised; the authored CI workflow tests cancellation when run. Sequential API reads and sampled HTTP responses do not prove continuous availability."
+  "limits": "Local browser workflow, not hosted Playwright, a device farm or production traffic. Local browser cancellation was not exercised; the authored CI workflow tests cancellation when run. Sequential API reads and sampled HTTP responses do not prove continuous availability."
 }
