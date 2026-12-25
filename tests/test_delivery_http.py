@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 from http.server import ThreadingHTTPServer
 
 from delivery.http import Workspace, handler_for
-from portfolio.db import initialize
+from classic.db import initialize
 
 
 class DeliveryHttpTests(unittest.TestCase):
@@ -86,14 +86,14 @@ class DeliveryHttpTests(unittest.TestCase):
             "/legacy",
             "/studio/style.css",
             "/studio/legacy.css",
-            "/studio/fonts/Unbounded.ttf",
-            "/studio/fonts/AtkinsonHyperlegibleNext.ttf",
+            "/studio/fonts/Limelight.woff2",
+            "/studio/fonts/Jost.woff2",
         ):
             self.assertEqual(self.request(path)[0], 200)
         self.assertIn(b"/studio/legacy.css", self.request("/legacy")[2])
 
     def test_readonly_writes_and_origin_checks(self):
-        headers = {"Content-Type": "application/json", "X-Portfolio-Client": "browser"}
+        headers = {"Content-Type": "application/json", "X-Page-Client": "browser"}
         self.assertEqual(
             self.request("/api/delivery/operations", b"{}", headers)[0], 409
         )
@@ -113,7 +113,7 @@ class DeliveryHttpTests(unittest.TestCase):
         )
 
     def test_strict_json_and_request_bound(self):
-        headers = {"Content-Type": "application/json", "X-Portfolio-Client": "browser"}
+        headers = {"Content-Type": "application/json", "X-Page-Client": "browser"}
         for raw in (
             b'{"release":"v1","release":"v2"}',
             b'{"release":NaN}',
@@ -130,7 +130,7 @@ class DeliveryHttpTests(unittest.TestCase):
     def test_duplicate_content_length_and_external_host(self):
         port = self.server.server_port
         for request in (
-            b"POST /api/delivery/operations HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nX-Portfolio-Client: browser\r\nContent-Length: 2\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}",
+            b"POST /api/delivery/operations HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nX-Page-Client: browser\r\nContent-Length: 2\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}",
             b"GET / HTTP/1.1\r\nHost: external.example\r\nConnection: close\r\n\r\n",
         ):
             with socket.create_connection(("127.0.0.1", port), timeout=4) as stream:

@@ -33,7 +33,7 @@ async function api(path, value) {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Portfolio-Client": "browser",
+            "X-Page-Client": "browser",
           },
           body: JSON.stringify(value),
         }
@@ -51,15 +51,15 @@ function notice(message = "") {
 
 function name(operation) {
   const labels = {
-    baseline: "Baseline",
-    "readiness-failure": "Readiness failure",
-    recovery: "Recovery",
-    rollback: "Rollback",
-    "lost-ack-recovery": "Lost acknowledgement",
+    baseline: "First version",
+    "readiness-failure": "A broken update",
+    recovery: "Fixing it",
+    rollback: "Going back",
+    "lost-ack-recovery": "Connection lost",
   };
   return (
     labels[state.labels[operation.id]] ||
-    `Deploy ${operation.definition.release}`
+    `Update to ${operation.definition.release}`
   );
 }
 
@@ -97,8 +97,8 @@ async function refresh(initial = false) {
     if (revision !== stateRevision) return;
     state = loaded;
     $("#mode").textContent = loaded.live
-      ? "Live local cluster"
-      : "Recorded local study";
+      ? "Connected to the cluster"
+      : "Playing back a recording";
     $("#new-operation").disabled =
       !loaded.live ||
       loaded.operations.some((x) =>
@@ -200,13 +200,13 @@ function showPod(pod) {
   for (const [label, value] of [
     ["Name", pod.name],
     ["UID", pod.uid],
-    ["ReplicaSet UID", pod.owner_uid],
+    ["Group ID", pod.owner_uid],
     [
-      "Phase / readiness",
+      "State",
       `${pod.phase} / ${pod.ready ? "Ready" : "Not ready"}`,
     ],
-    ["Restarts", String(pod.restarts)],
-    ["Runtime image ID", pod.image_ids.join("\n") || "Not yet reported"],
+    ["Times restarted", String(pod.restarts)],
+    ["Version’s fingerprint", pod.image_ids.join("\n") || "Not known yet"],
   ]) {
     dl.append(element("dt", label), element("dd", value));
   }
@@ -233,14 +233,14 @@ function renderObservation() {
     for (const selector of ["#received-at", "#event-id", "#image-hash"])
       $(selector).textContent = "—";
     $("#lanes").append(
-      element("p", "Waiting for the first API observation.", "lane-empty"),
+      element("p", "Waiting for the first look.", "lane-empty"),
     );
     return;
   }
   $("#generation").textContent =
-    `Generation ${observation.generation} · observed ${observation.observed_generation}`;
+    `Change number ${observation.generation}`;
   $("#cursor-label").textContent =
-    `Attempt ${observation.observer_attempt} · ${cursor + 1} / ${detail.observations.length} · ${(observation.elapsed_ms / 1000).toFixed(1)} s`;
+    `${cursor + 1} / ${detail.observations.length}, ${(observation.elapsed_ms / 1000).toFixed(1)} seconds in`;
   const progressing = observation.conditions.find(
     (condition) => condition.type === "Progressing",
   );
@@ -262,7 +262,7 @@ function renderObservation() {
       element("h3", release, "release-marker"),
       element(
         "span",
-        group ? `Revision ${group.revision}` : "Not created",
+        group ? `Change ${group.revision}` : "Never started",
         "lane-count",
       ),
     );
@@ -270,7 +270,7 @@ function renderObservation() {
       title,
       element(
         "span",
-        group?.name || "No ReplicaSet in this observation",
+        group?.name || "Not running at this moment",
         "rs-name",
       ),
     );
@@ -286,14 +286,14 @@ function renderObservation() {
       );
       button.setAttribute(
         "aria-label",
-        `${pod.name}, ${pod.ready ? "ready" : "not ready"}, inspect identity`,
+        `${pod.name}, ${pod.ready ? "ready" : "not ready"}, see details`,
       );
       button.append(
         element("span", undefined, "pod-symbol"),
         element("span", pod.name.split("-").at(-1), "pod-name"),
         element(
           "span",
-          pod.terminating ? "Terminating" : pod.ready ? "Ready" : "Not ready",
+          pod.terminating ? "Closing" : pod.ready ? "Ready" : "Not ready",
           "pod-state",
         ),
       );
@@ -302,7 +302,7 @@ function renderObservation() {
     }
     if (!pods.length)
       podGroup.append(
-        element("p", group ? "Scaled to zero" : "—", "lane-empty"),
+        element("p", group ? "None left" : "—", "lane-empty"),
       );
     lane.append(podGroup);
     $("#lanes").append(lane);
@@ -313,7 +313,7 @@ function renderObservation() {
       "span",
       traffic.ok
         ? `${traffic.body.release} · ${traffic.elapsed_ms.toFixed(1)} ms`
-        : "Sample failed",
+        : "Nobody answered",
       traffic.ok ? "ok" : "error",
     ),
     element("small", traffic.ok ? traffic.body.pod : traffic.error),
@@ -406,7 +406,7 @@ function renderTimeline() {
     );
   chart.setAttribute(
     "aria-label",
-    `${points.length} sequential observations over ${(max / 1000).toFixed(1)} seconds; available and updated replica counts, plus individual HTTP samples.`,
+    `${points.length} checks over ${(max / 1000).toFixed(1)} seconds; copies ready, copies updated and test visits.`,
   );
 }
 
@@ -426,12 +426,12 @@ function renderQualification() {
     status.append(element("small", operation.definition.release));
     const generation = element(
       "div",
-      `Generation ${operation.applied?.generation || "—"}`,
+      `Change number ${operation.applied?.generation || "—"}`,
     );
-    generation.append(element("small", "API identity retained"));
+    generation.append(element("small", "in the cluster’s own count"));
     const attempts = element(
       "div",
-      `${operation.attempts} observer attempt${operation.attempts === 1 ? "" : "s"}`,
+      `${operation.attempts} ${operation.attempts === 1 ? "try" : "tries"}`,
     );
     attempts.append(element("small", time(operation.updated_at) + " UTC"));
     row.append(button, status, generation, attempts);
@@ -514,7 +514,7 @@ $("#inspect-json").addEventListener("click", async () => {
     );
     if (revision !== sourceRevision || identifier !== selected) return;
     $("#source-summary").textContent =
-      `Event ${sequence} · received ${value.observed_at} · SHA-256 ${value.hash}`;
+      `Entry ${sequence}, ${value.observed_at}. Fingerprint ${value.hash}`;
     $("#source-json").textContent = JSON.stringify(value, null, 2);
     $("#source-dialog").showModal();
   } catch (error) {

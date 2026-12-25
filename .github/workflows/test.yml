@@ -30,6 +30,7 @@ jobs:
       - run: node --test
       - run: python check_js.py
       - run: node --check delivery/static/app.js
+      - run: node --check escalators/model.js
       - run: python scripts/reconcile.py
   actual-cluster:
     name: Actual Kubernetes delivery and browser
@@ -54,6 +55,7 @@ jobs:
       - run: python scripts/qualify.py
       - run: python scripts/reconcile.py
       - run: python scripts/verify_browser.py
+      - run: python -m escalators.record --only 11111 01001 00000 --compare
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,6 +65,7 @@ jobs:
             evidence/*.json
             evidence/*.json.gz
             evidence/ci-browser/
+            runtime/escalators.json
           retention-days: 14
       - name: Stop only the owned cluster
         if: always()

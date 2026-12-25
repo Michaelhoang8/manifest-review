@@ -14,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from delivery.engine import Engine
 from delivery.http import Workspace, handler_for
 from delivery.store import Store
-from portfolio.db import initialize
+from classic.db import initialize
 from test_delivery import FakeKube, IMAGE
 
 
@@ -53,7 +53,7 @@ class LiveApiContractTests(unittest.TestCase):
             data=json.dumps(value).encode(),
             headers={
                 "Content-Type": "application/json",
-                "X-Portfolio-Client": "browser",
+                "X-Page-Client": "browser",
             },
         )
         try:

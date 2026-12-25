@@ -1,115 +1,62 @@
 # Manifest Review
 
-A Kubernetes rollout workbench with real controller observations, source-bound workload images, durable delivery intents, and recovery after a lost API acknowledgement.
+What happens to the people using an app while it's being updated? It depends on a few settings most people never touch.
 
-![Actual failed readiness rollout, retained Pod states and sampled responses](docs/screenshots/rollout-failure.jpg)
+**[Keep the store open](escalators/)** shows it with escalators. Four of them are being swapped while shoppers keep coming. Pick a plan and watch who makes it up.
 
-<details>
-<summary>Running application: nine more workflow views</summary>
+![Four escalators being swapped, with shoppers who didn't make it piling up in red](docs/images/escalators.webp)
 
-Pod identity and exact runtime image:
+Download [`escalators/index.html`](escalators/index.html) and open it. There's nothing to install.
 
-![Pod identity inspector](docs/screenshots/pod-identity.jpg)
+Behind the picture is a real test. The escalators are copies of a small program, and all 32 plans were run on a real Kubernetes cluster with 256 visitors each.
 
-Raw hash-chained source observation:
-
-![Source observation inspector](docs/screenshots/source-observation.jpg)
-
-Healthy recovery and explicit rollback:
-
-![Healthy v2 recovery](docs/screenshots/recovery.jpg)
-
-![Restored v1 controller revision](docs/screenshots/rollback.jpg)
-
-Five actual qualification cases:
-
-![Qualification history](docs/screenshots/qualification.jpg)
-
-Fixed release controls and a new v1 deployment completed through the browser:
-
-![Live release controls](docs/screenshots/deploy-controls.jpg)
-
-![Actual browser-submitted v1 deployment](docs/screenshots/browser-deployment.jpg)
-
-Mobile rollout inspection and the preserved static reviewer:
-
-![Mobile workbench](docs/screenshots/mobile.jpg)
-
-![Static manifest review](docs/screenshots/legacy.jpg)
-
-</details>
-
-These are screenshots of the running application. The [capture manifest](docs/screenshots/manifest.json) binds their exact bytes and decoded dimensions. The [browser review](evidence/browser-review.json) distinguishes retained qualification observations from the additional browser-submitted deployment.
-
-## What runs
-
-- A pinned single-node K3s cluster inside one dedicated k3d container, exposed only on loopback.
-- Three compiled Go workloads: healthy v1, v2 with deliberately failing readiness, and healthy v2. Images are imported and deployed by verified manifest digest.
-- A Python/SQLite intent ledger with idempotency keys, a cluster-wide local writer lock, UID/resourceVersion/spec checks, immutable hash-chained observations, and revision-checked cancellation.
-- Revision lanes, Pod identity inspection, an observation timeline, raw source events, full evidence downloads, and the preserved static manifest reviewer at `/legacy`.
-
-## Executed qualification
-
-| Scenario | Required evidence |
+| Plan | Visitors lost |
 | --- | --- |
-| Baseline | Two ready target-image Pods, controller generation, matching ready endpoints and target-version response |
-| Readiness failure | Actual `ProgressDeadlineExceeded`; old-version responses and available-replica observations retained |
-| Recovery | Healthy v2 replaces the failed template and passes the full gate |
-| Rollback | Original v1 ReplicaSet UID reused with an advancing controller revision |
-| Lost acknowledgement | Exact owned observer PID killed after API apply; resume preserves the already-applied generation |
+| Start each new copy first, wait until it's ready, then close an old one | 0 of 256 |
+| Leave the settings at their defaults | 32 of 256 |
+| Defaults, and the new version turns out to be broken | 235 of 256 |
+| The careful plan, and the new version turns out to be broken | 0 of 256 |
 
-[The actual run](evidence/qualification.json) and [independent reconciliation](evidence/independent-reconciliation.json) contain measured counts and timings. These are sequential local observations and individual Service-proxy HTTP samples, **not continuous uptime or production-scale evidence**. The separate oracle imports no application code. Corruption tests recompute wrapper hashes and still reject invalid image, endpoint, controller and recovery claims.
+Six of the 32 plans lost nobody. All six do the same two things: swap one at a time, and wait until each new copy says it's ready.
 
-## Run the recorded study
+## Watch an update up close
 
-Requires Python 3.11–3.13. No cluster is needed to browse the committed actual-run evidence.
+The repo also has a page for running one update and following it second by second: which copies are running, which version visitors get, and what the cluster said at each moment. It comes with five recorded tests, so you don't need a cluster to look around.
+
+![A broken update: two old copies keep running while the new one never gets ready](docs/images/updates.jpg)
 
 ```sh
-python -m venv .venv
-# Activate .venv for your shell.
 python -m pip install -r requirements-lock.txt
 python run.py --port 8912
 ```
 
-Open <http://127.0.0.1:8912/>. Start at **Readiness failure**, inspect the unready Pod, scrub the timeline, and open its source observation. The original Linux Deployment static review remains available at `/legacy`.
+Then open <http://127.0.0.1:8912/>. It needs Python 3.11 to 3.13.
 
-For fresh live delivery, see the [runbook](docs/RUNBOOK.md). It uses a dedicated kubeconfig/context/namespace and named Docker resources; it does not modify the default Kubernetes context. The server is capped at 2304 MiB and two CPUs after bootstrap. No cloud account, paid API or external deployment target is used.
+The five tests are a good update, a broken one, fixing it, going back to the old version, and killing the program right after it sends an update. In that last one it comes back, sees the update already arrived, and doesn't send it twice.
 
-## Verify
+**Check a file** reads a Kubernetes file and points out common problems, like running only one copy or having no health check.
+
+To run your own updates you need Docker and Go. The [runbook](docs/RUNBOOK.md) has the steps. It makes its own small cluster and leaves any others alone.
+
+## How it's checked
+
+Every push starts a fresh cluster, runs the five tests for real, clicks through the page in a browser, and repeats three of the 32 escalator plans to see that they still come out the same. A separate script that shares no code with the app goes through the records and checks they add up.
 
 ```sh
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests
 node --test
-python check_js.py
-node --check delivery/static/app.js
 python scripts/reconcile.py
 ```
 
-The tests preserve the original review checks and add state-machine/concurrency, credential-boundary, actual loopback HTTP, corruption, and deferred-response regressions. Hosted CI passed all five jobs, including a fresh Kubernetes cluster, real failure/recovery qualification, and a recorded Chromium workflow with an actual saved export. [The retained hosted evidence](docs/CI.md) identifies the tested commit, preserves the original artifacts, and explains two earlier failed isolation checks.
-
-[Local validation](evidence/local-validation.json) records the initial 49 passing Python cases and 11 passing Node cases. After the Docker port-isolation regressions, hosted Linux Python 3.11–3.13 and Windows Python 3.13 each pass **57 Python cases and 11 Node cases**. [Independent source review](evidence/independent-review.json) documents the controller-generation regression and the repeated-cancellation guard, with its narrower review scope stated separately from the actual cluster qualification.
-
-The actual hosted browser workflow is available as [MP4](evidence/ci/browser/workflow.mp4) and [original WebM](evidence/ci/browser/workflow.webm), lasting 10.68 seconds. It includes an observation cancellation followed by a separate v1 deployment. These additional screenshots come from that run:
-
 <details>
-<summary>Hosted Kubernetes workflow captures</summary>
+<summary>Good to know</summary>
 
-![Hosted readiness failure](evidence/ci/browser/readiness-failure.png)
-
-![Hosted five-case qualification](evidence/ci/browser/qualification.png)
-
-![Actual cancellation of local observation](evidence/ci/browser/cancelled-observation.png)
-
-![Hosted mobile rollout view](evidence/ci/browser/mobile.png)
+- Each of the 32 plans was run once, for 32 seconds. The numbers move by a few when you repeat them.
+- "Defaults" means what Kubernetes does with no readiness check and no pause before closing, for an app that stops the moment it's told to.
+- The cluster is one computer. On a bigger one, news that a copy is closing takes longer to spread.
+- Visitors here don't try again when something fails. Real apps often do.
+- The update page checks about twice a second, so it can't see what happens in between.
 
 </details>
 
-Two actual browser downloads were independently compared against every event and operation field in read-only SQLite: the [failed-rollout export verification](evidence/browser-export-verification.json) and the [browser-submitted v1 verification](evidence/browser-deploy-verification.json). Both hash chains also recompute exactly.
-
-## Design and limits
-
-[Architecture and state machine](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Sources and licenses](docs/PROVENANCE.md)
-
-This is one local writer coordinating one bounded namespace. It does not implement distributed consensus, multi-cluster delivery, production authentication, artifact attestation or a replacement Kubernetes controller. The deliberate unready workload keeps liveness healthy. Cancellation stops observation; rollback is a separate explicit action.
-
-Original code: [MIT](LICENSE). Bundled fonts retain their SIL Open Font License files. [Historical static-review documentation](docs/LEGACY.md) preserves the original project's scope and extraction history.
+More: [how it works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [what it's allowed to touch](docs/THREAT_MODEL.md), [sources and licences](docs/PROVENANCE.md), [the file checker](docs/LEGACY.md). The code is under the [MIT licence](LICENSE).

@@ -3,6 +3,7 @@ while a steady crowd keeps using it. Needs the cluster from scripts/cluster.py.
 
 python -m escalators.record                    # every combination, about 20 minutes
 python -m escalators.record --only 11110 11111 # just these
+python -m escalators.record --only 11111 --compare   # and check they come out like the recorded ones
 """
 
 import argparse
@@ -146,6 +147,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--compare", action="store_true")
     parser.add_argument("--part", help="like 1/4, to split the work")
     parser.add_argument("--output", type=Path, default=ROOT / "runtime/escalators.json")
     args = parser.parse_args()
@@ -172,6 +174,12 @@ def main():
         runs[key] = record(api, apps, {name: bit == "1" for name, bit in zip(SWITCHES, key)})
         results = [r[2] for r in runs[key]["riders"]]
         print(key, {x: results.count(x) for x in ("up", "closed", "cut", "stuck")}, flush=True)
+    if args.compare:
+        before = json.loads((HERE / "recorded.json").read_text(encoding="utf-8"))
+        lost = lambda run: sum(r[2] != "up" for r in run["riders"])  # noqa: E731
+        for key, run in runs.items():
+            if abs(lost(run) - lost(before[key])) > 25:
+                raise SystemExit(f"{key}: lost {lost(run)}, but {lost(before[key])} when it was recorded")
     args.output.parent.mkdir(exist_ok=True)
     args.output.write_text(json.dumps(runs, separators=(",", ":")) + "\n", encoding="utf-8")
 

@@ -4,6 +4,8 @@
 *.webm -text
 *.mp4 -text
 *.gz -text
-*.ttf -text
-evidence/ci/** -text
+*.woff2 -text
 delivery/static/fonts/*OFL.txt -text -whitespace
+escalators/page/*OFL.txt -text -whitespace
+escalators/recorded.json text eol=lf
+escalators/index.html text eol=lf

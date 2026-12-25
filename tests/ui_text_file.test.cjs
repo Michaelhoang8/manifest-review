@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {read}=require('../portfolio/static/text_file.js');
+const {read}=require('../classic/static/text_file.js');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -29,7 +29,7 @@ function appHarness(name){
   const context=vm.createContext({document:{querySelector:get,querySelectorAll:selector=>selector.startsWith('textarea')?[get('#source')]:[],dispatchEvent(){}},
     window:{designIdentity(){},analysisEmpty(){return '';},addEventListener(){},localTextFile:{read:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))}},
     location:{hash:''},Event,console});
-  vm.runInContext(fs.readFileSync(path.join(__dirname,`../portfolio/static/${name}.js`),'utf8'),context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,`../classic/static/${name}.js`),'utf8'),context);
   return {get,pending,context,choose(){get('#file').files=[{name:'fixture.txt',size:10}];return get('#file').handlers.change();}};
 }
 for(const name of ['devops']){

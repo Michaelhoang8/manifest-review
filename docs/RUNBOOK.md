@@ -9,7 +9,7 @@ python -m pip install -r requirements-lock.txt
 python run.py --port 8912
 ```
 
-Open <http://127.0.0.1:8912/>. Select **Readiness failure**, inspect the unready Pod's runtime image ID, move the observation cursor, then open the source JSON. Qualification links the five scenarios. Export downloads the complete operation and its event chain. `/legacy` preserves the original static Linux Deployment review and does not contact a cluster.
+Open <http://127.0.0.1:8912/>. Select **A broken update**, inspect the unready Pod's runtime image ID, move the observation cursor, then open the source JSON. **All five tests** links the five scenarios. Export downloads the complete operation and its event chain. `/legacy` preserves the original static Linux Deployment review and does not contact a cluster.
 
 ## Create only this cluster
 
@@ -72,4 +72,4 @@ node --check delivery/static/app.js
 python scripts/reconcile.py
 ```
 
-`scripts/qualify.py` performs actual bounded mutations in the dedicated namespace, including an owned process kill. `scripts/reconcile.py` independently reads retained JSON and imports no application code. The hosted browser workflow starts Chromium, verifies actual downloads, deploys/cancels/restores a release and records a WebM. Local screenshots are captured separately through the running app; CI execution status is reported only after the hosted run completes.
+`scripts/qualify.py` performs actual bounded mutations in the dedicated namespace, including an owned process kill. `scripts/reconcile.py` independently reads retained JSON and imports no application code. The hosted browser workflow starts Chromium, verifies actual downloads, deploys/cancels/restores a release and records a WebM.

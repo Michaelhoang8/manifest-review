@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the store open</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--ink:#17130f;--jade:#0b6e5c;--deep:#07453a;--brass:#f7c548;--wall:#ffd9c7;--red:#c2143a;--soft:#54483f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.18rem/1.5 Text,sans-serif}
+h1,h2{font-family:Show,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(3rem,7.6vw,6.9rem)}
+h2{font-size:clamp(2rem,4vw,3.3rem)}
+p{margin:0;max-width:66ch}
+.in{max-width:1320px;margin:auto;padding:0 clamp(18px,4vw,56px)}
+header{background:var(--jade);color:#fff;border-bottom:12px solid var(--brass);box-shadow:0 5px 0 var(--ink);position:relative}
+header .in{padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(26px,4vw,48px);display:grid;gap:18px}
+header p{font-size:1.36rem;max-width:52ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.plan{padding-top:44px;padding-bottom:30px}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.switches button{border:3px solid var(--ink);background:#fff;padding:16px 16px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:158px;line-height:1.25;font-size:1.14rem;font-weight:500;border-radius:60px 60px 0 0;padding-top:34px}
+.switches button[aria-pressed=true]{background:var(--brass)}
+.switches .state{display:flex;align-items:center;gap:9px;font-weight:400;font-size:1.02rem}
+.switches i{width:42px;height:22px;border:3px solid var(--ink);border-radius:20px;position:relative;background:#fff;flex:none}
+.switches i::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);top:2px;left:3px;transition:left .15s}
+.switches [aria-pressed=true] i::after{left:21px}
+.stage{border:3px solid var(--ink);background:var(--wall);position:relative}
+canvas{display:block;width:100%;height:auto}
+.bar{display:flex;align-items:center;gap:16px;border-top:3px solid var(--ink);background:#fff;padding:10px 14px}
+.bar button{border:3px solid var(--ink);background:var(--ink);color:#fff;padding:7px 20px;min-width:98px;font-weight:500}
+.bar input{flex:1;accent-color:var(--jade);min-width:60px;height:28px}
+.bar output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.score{padding:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 34px;align-items:center}
+.score strong{font:400 clamp(3.6rem,8vw,6.6rem)/.9 Show,serif;color:var(--red)}
+.score.fine strong{color:var(--jade)}
+.score p{font-size:1.3rem}
+.score .why{color:var(--soft);font-size:1.14rem;margin-top:6px}
+.all{background:var(--wall);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);margin-top:56px;padding:52px 0}
+.all p{margin:14px 0 24px}
+#ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(16,auto);gap:5px 34px}
+#ways button{width:100%;border:0;background:none;display:grid;grid-template-columns:112px 1fr 3.2rem;gap:12px;align-items:center;padding:4px 6px;text-align:left}
+#ways button:hover{background:#fff}
+#ways button[aria-current=true]{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
+.dots{display:flex;gap:4px}
+.dots b{width:18px;height:18px;border:2.5px solid var(--ink);border-radius:9px 9px 0 0;background:#fff}
+.dots b.on{background:var(--brass)}
+.dots b:last-child{margin-left:5px;border-radius:50%}
+.len{height:16px;background:#fff;border:2.5px solid var(--ink);position:relative}
+.len span{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.real{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;padding-top:56px;padding-bottom:64px;align-items:start}
+.real>div{display:grid;gap:16px;min-width:0}
+pre{margin:0;background:var(--deep);color:#fff;padding:22px;overflow:auto;font:500 1rem/1.55 ui-monospace,Consolas,monospace;border-left:12px solid var(--brass)}
+pre .off{color:#ffb7a8}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:600}dd{margin:0}
+details{border-top:3px solid var(--ink);padding-top:16px}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:22px;margin:12px 0 0;display:grid;gap:8px}
+a{color:var(--jade)}
+@media(max-width:1000px){.switches{grid-template-columns:repeat(2,1fr)}.real{grid-template-columns:1fr}#ways{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}.switches button{min-height:140px;border-radius:44px 44px 0 0}}
+@media(max-width:560px){.score{grid-template-columns:1fr}.stage{margin-inline:-18px;border-inline:0}#ways button{grid-template-columns:104px 1fr 2.6rem;gap:8px}.bar output{font-size:1rem}.switches{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="in"><h1>Keep the store open</h1>
+<p>All four escalators are being swapped for new ones today, and shoppers keep coming. How do you do it without losing anyone?</p></div></header>
+<main>
+<section class="in plan"><h2>Your plan</h2><div class="switches" id="switches"></div></section>
+<section class="in"><div class="stage"><canvas id="floor" role="img"></canvas>
+<div class="bar"><button id="play">Play</button><input id="when" type="range" min="0" max="1000" value="0" aria-label="Time"><output id="clock"></output></div></div>
+<div class="score" id="score" aria-live="polite"></div></section>
+<section class="all"><div class="in"><h2>All 32 plans</h2><p id="lesson"></p><ol id="ways"></ol></div></section>
+<section class="in real"><div><h2>It’s really about apps</h2>
+<p>The escalators are four copies of a small program, the shoppers are people using it, and the swap is an update. Every one of these 32 plans was run on a real Kubernetes cluster, which is what many companies use to keep their apps running. The page plays back what happened.</p>
+<dl id="terms"></dl></div>
+<div><p>Your plan as Kubernetes settings:</p><pre id="yaml" tabindex="0"></pre>
+<details><summary>Good to know</summary><ul id="notes"></ul></details></div></section>
+</main>
+<script>
+const DATA=@@DATA@@;
+@@CODE@@
+</script>
+</html>

@@ -1,34 +1,33 @@
 @font-face {
-  font-family: Unbounded;
-  src: url("/studio/fonts/Unbounded.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: Limelight;
+  src: url("/studio/fonts/Limelight.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: Atkinson;
-  src: url("/studio/fonts/AtkinsonHyperlegibleNext.ttf") format("truetype");
-  font-weight: 200 800;
+  font-family: Jost;
+  src: url("/studio/fonts/Jost.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 html {
-  color-scheme: dark;
-  background: #0a0c1b;
+  color-scheme: light;
+  background: #ffffff;
 }
 body[data-app="manifest"] {
-  color-scheme: dark;
-  --ink: #ecebf3;
-  --muted: #a2a5bd;
-  --blue: #d9ac74;
-  --line: #363b52;
-  --bg: #0a0c1b;
-  --surface: #14172d;
-  --field: #101326;
-  --paper: #0a0c1b;
-  --accent: #d9ac74;
-  --gold: #d9ac74;
-  background: #0a0c1b;
-  color: #ecebf3;
-  font-family: Atkinson, sans-serif;
+  color-scheme: light;
+  --ink: #17130f;
+  --muted: #54483f;
+  --blue: #0b6e5c;
+  --line: #17130f;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --field: #fff3ec;
+  --paper: #ffffff;
+  --accent: #0b6e5c;
+  --gold: #0b6e5c;
+  background: #ffffff;
+  color: #17130f;
+  font-family: Jost, sans-serif;
 }
 body[data-app="manifest"]
   :is(
@@ -42,58 +41,58 @@ body[data-app="manifest"]
     .finding,
     .empty
   ) {
-  background: #0a0c1b;
-  color: #ecebf3;
+  background: #ffffff;
+  color: #17130f;
 }
 body[data-app="manifest"] :is(.source, .results, .summary, .finding) {
-  background: #14172d;
-  border-color: #363b52;
+  background: #ffffff;
+  border-color: #17130f;
 }
 body[data-app="manifest"] .source {
-  --ink: #ecebf3;
-  --muted: #a2a5bd;
-  --line: #363b52;
-  --field: #101326;
+  --ink: #17130f;
+  --muted: #54483f;
+  --line: #17130f;
+  --field: #fff3ec;
 }
 body[data-app="manifest"] :is(button, input, select),
 body[data-app="manifest"] #manifest-filter {
-  background: #23273d;
-  color: #ecebf3;
-  border-color: #454b65;
+  background: #ffffff;
+  color: #17130f;
+  border-color: #17130f;
 }
 body[data-app="manifest"] input::file-selector-button {
-  background: #23273d;
-  color: #ecebf3;
-  border: 1px solid #454b65;
-  font-family: Atkinson, sans-serif;
+  background: #ffffff;
+  color: #17130f;
+  border: 1px solid #17130f;
+  font-family: Jost, sans-serif;
 }
 body[data-app="manifest"] .policy-strip {
-  background: #101326;
-  border-color: #363b52;
+  background: #fff3ec;
+  border-color: #17130f;
 }
 body[data-app="manifest"] :is(.stat strong, .policy-counts b) {
-  font-family: Unbounded, sans-serif;
-  color: #ecebf3;
+  font-family: Limelight, sans-serif;
+  color: #17130f;
 }
 body[data-app="manifest"] .policy-counts,
 body[data-app="manifest"] .policy-strip p {
-  color: #a2a5bd;
-  font: 13px/1.5 Atkinson, sans-serif;
+  color: #54483f;
+  font: 16px/1.5 Jost, sans-serif;
 }
 body[data-app="manifest"] .finding code {
-  background: #0e1121;
-  border: 1px solid #363b52;
+  background: #fff3ec;
+  border: 1px solid #17130f;
 }
 body[data-app="manifest"] .finding small {
-  background: #233d38;
-  color: #b8e3d7 !important;
+  background: #cdeadf;
+  color: #07453a !important;
 }
 body[data-app="manifest"] .finding.review small {
-  background: #443426;
-  color: #f1cea3 !important;
+  background: #f7c548;
+  color: #17130f !important;
 }
 body[data-app="manifest"] :is(h1, h2, h3, header > a:first-child) {
-  font-family: Unbounded, sans-serif;
+  font-family: Limelight, sans-serif;
 }
 body[data-app="manifest"]
   :is(
@@ -109,55 +108,55 @@ body[data-app="manifest"]
     .finding small,
     .finding code
   ) {
-  font-family: Atkinson, sans-serif;
-  font-size: 14px;
+  font-family: Jost, sans-serif;
+  font-size: 17px;
 }
 body[data-app="manifest"] textarea {
-  background: #101326 !important;
-  color: #ecebf3 !important;
-  border-color: #454b65 !important;
+  background: #fff3ec !important;
+  color: #17130f !important;
+  border-color: #17130f !important;
   font:
-    14px/1.6 Atkinson,
+    17px/1.6 Jost,
     sans-serif;
 }
 body[data-app="manifest"] .primary {
-  background: #d9ac74 !important;
-  color: #201b18 !important;
-  border-color: #d9ac74;
+  background: #0b6e5c !important;
+  color: #ffffff !important;
+  border-color: #0b6e5c;
 }
 body[data-app="manifest"]
   :is(.hint, header span, .finding small, .finding code, .finding .action) {
-  color: #a2a5bd !important;
+  color: #54483f !important;
 }
 body[data-app="manifest"] #notice {
-  background: #292c43 !important;
-  color: #ddd9f3 !important;
+  background: #fff3ec !important;
+  color: #17130f !important;
 }
 body[data-app="manifest"] #notice.error {
-  background: #39272f !important;
-  color: #f1c2ba !important;
+  background: #ffd3d6 !important;
+  color: #7a0a20 !important;
 }
 body[data-app="manifest"] .status {
-  background: #233d38;
-  color: #a3d4c6;
+  background: #cdeadf;
+  color: #0b6e5c;
 }
 body[data-app="manifest"] .status.failed {
-  background: #39272f;
-  color: #e99b98;
+  background: #ffd3d6;
+  color: #b01030;
 }
 body[data-app="manifest"] .finding {
-  border-left-color: #a3d4c6;
+  border-left-color: #0b6e5c;
 }
 body[data-app="manifest"] .finding.review {
-  border-left-color: #d9ac74;
+  border-left-color: #0b6e5c;
 }
 body[data-app="manifest"] .text-button {
   background: transparent;
-  color: #d9ac74 !important;
+  color: #0b6e5c !important;
 }
 body[data-app="manifest"] .timeline text {
-  fill: #ecebf3;
-  font-family: Atkinson, sans-serif;
+  fill: #17130f;
+  font-family: Jost, sans-serif;
 }
 @media (max-width: 650px) {
   body[data-app="manifest"] header {
@@ -167,4 +166,22 @@ body[data-app="manifest"] .timeline text {
   body[data-app="manifest"] .workspace {
     min-width: 0;
   }
+}
+body[data-app="manifest"] #sample {
+  color: #0b6e5c !important;
+  text-decoration: underline;
+}
+body[data-app="manifest"] :is(.stat span, .stat small, .results small, .pager, .results p, header a, header span, summary, footer) {
+  font-size: 16px !important;
+}
+body[data-app="manifest"] :is(h2, h3) {
+  font-weight: 400;
+  font-size: 23px;
+}
+body[data-app="manifest"] > header {
+  background: #0b6e5c;
+  border-bottom: 10px solid #f7c548;
+}
+body[data-app="manifest"] > header :is(a, span, summary) {
+  color: #fff !important;
 }

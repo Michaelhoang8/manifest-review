@@ -67,7 +67,7 @@ def main():
             page.screenshot(path=str(OUTPUT / "readiness-failure.png"))
             captures.append("readiness-failure.png")
             page.locator(".pod.unready").click()
-            expect(page.locator("#pod-details")).to_contain_text("Runtime image ID")
+            expect(page.locator("#pod-details")).to_contain_text("Version’s fingerprint")
             expect(page.locator("#pod-details")).to_contain_text("sha256:")
             page.locator('[data-close="pod-dialog"]').click()
             page.locator("#inspect-json").click()
@@ -100,7 +100,7 @@ def main():
             page.locator("#rollout-tab").click()
             page.locator("#new-operation").click()
             page.locator('input[name="release"][value="v2-unready"]').check()
-            page.get_by_role("button", name="Apply and observe", exact=True).click()
+            page.get_by_role("button", name="Start and watch", exact=True).click()
             expect(page.locator("#operation-status")).to_contain_text(
                 "observing", timeout=15000
             )
@@ -115,7 +115,7 @@ def main():
             captures.append("cancelled-observation.png")
             page.locator("#new-operation").click()
             page.locator('input[name="release"][value="v1"]').check()
-            page.get_by_role("button", name="Apply and observe", exact=True).click()
+            page.get_by_role("button", name="Start and watch", exact=True).click()
             expect(page.locator("#operation-status")).to_contain_text(
                 "succeeded", timeout=40000
             )
@@ -128,7 +128,7 @@ def main():
             page.screenshot(path=str(OUTPUT / "mobile.png"), full_page=True)
             captures.append("mobile.png")
             if not page.evaluate(
-                "document.fonts.check('16px Atkinson') && document.fonts.check('18px Unbounded')"
+                "document.fonts.check('16px Jost') && document.fonts.check('18px Limelight')"
             ):
                 raise AssertionError("Locally bundled fonts did not load")
             checks.append("390px layout has no page overflow and both fonts load")

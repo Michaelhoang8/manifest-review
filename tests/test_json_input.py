@@ -1,7 +1,7 @@
 import unittest
 import io
 from unittest.mock import patch
-from portfolio.json_input import decode, read_exact
+from classic.json_input import decode, read_exact
 
 class UnicodeJSONTests(unittest.TestCase):
 
@@ -53,7 +53,7 @@ class BodyDeadlineTests(unittest.TestCase):
             def settimeout(self, value):
                 self.timeouts.append(value)
         connection = Connection()
-        with patch('portfolio.json_input.time.monotonic', side_effect=lambda: clock[0]):
+        with patch('classic.json_input.time.monotonic', side_effect=lambda: clock[0]):
             with self.assertRaises(TimeoutError):
                 read_exact(Trickle(b'123456789'), 9, connection, timeout=0.25)
         self.assertAlmostEqual(clock[0], 0.3)

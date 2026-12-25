@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Manifest Review · Rollouts</title>
+    <title>Manifest Review</title>
     <link rel="stylesheet" href="/studio/style.css" />
     <script type="module" src="/studio/app.js"></script>
   </head>
@@ -11,67 +11,65 @@
     <header class="masthead">
       <a class="wordmark" href="/">Manifest<span>Review</span></a>
       <nav aria-label="Workspace">
-        <button id="rollout-tab" aria-current="page">Rollouts</button
-        ><button id="qualification-tab">Qualification</button
-        ><a href="/legacy">Static review</a>
+        <button id="rollout-tab" aria-current="page">Updates</button
+        ><button id="qualification-tab">All five tests</button
+        ><a href="/legacy">Check a file</a>
       </nav>
-      <span id="mode" class="mode">Loading study</span>
+      <span id="mode" class="mode">Loading</span>
     </header>
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <div class="layout">
       <aside class="history">
         <div class="rail-heading">
-          <h2>Operations</h2>
-          <button id="refresh" aria-label="Refresh operations">↻</button>
+          <h2>Updates</h2>
+          <button id="refresh" aria-label="Refresh updates">↻</button>
         </div>
         <div id="operation-list"></div>
         <div class="namespace">
-          <span>Namespace</span><strong>manifest-review-study</strong
-          ><small>Single-node local Kubernetes</small>
+          <span>A real Kubernetes cluster on one computer</span>
         </div>
       </aside>
       <main>
         <section id="rollout-view">
           <div class="view-heading">
             <div>
-              <p class="eyebrow" id="operation-label">Recorded operation</p>
+              <p class="eyebrow" id="operation-label">Recorded update</p>
               <h1 id="release-title">Rollout</h1>
               <p id="operation-status" class="status-line"></p>
             </div>
             <div class="action-group">
               <a id="export" class="secondary" aria-disabled="true"
-                >Export evidence</a
+                >Download the record</a
               ><button id="new-operation" class="primary">
-                Deploy release
+                Start an update
               </button>
             </div>
           </div>
           <div class="contract-strip">
-            <span>Replicas <strong>2</strong></span
-            ><span>Max surge <strong>1</strong></span
-            ><span>Max unavailable <strong>0</strong></span
-            ><span>Progress deadline <strong>20 s</strong></span>
+            <span>Copies running <strong>2</strong></span
+            ><span>Extra at once <strong>1</strong></span
+            ><span>Fewer at once <strong>0</strong></span
+            ><span>Gives up after <strong>20 s</strong></span>
           </div>
           <div id="observer-controls" class="observer-controls" hidden>
             <span
-              >Stopping observation leaves Kubernetes reconciling the submitted
-              template.</span
+              >If you stop watching, Kubernetes carries on with the update.</span
             ><button id="resume-observer" class="text-button">
-              Resume observation</button
+              Keep watching</button
             ><button id="stop-observer" class="text-button">
-              Stop observing
+              Stop watching
             </button>
           </div>
           <section class="topology" aria-labelledby="topology-title">
             <div class="section-heading">
-              <h2 id="topology-title">Revision lanes</h2>
+              <h2 id="topology-title">Which copies are running</h2>
               <span id="generation" class="subtle"></span>
             </div>
             <div class="deployment-line">
               <div class="controller-symbol" aria-hidden="true">D</div>
               <div>
                 <strong>delivery-probe</strong
-                ><span>Deployment controller</span>
+                ><span>The program being updated</span>
               </div>
               <div id="controller-condition" class="controller-condition"></div>
             </div>
@@ -79,29 +77,29 @@
             <div class="service-line">
               <span class="service-symbol" aria-hidden="true">S</span>
               <div>
-                <strong>Ready endpoints</strong
-                ><span>Service /version · API proxy sample</span>
+                <strong>People get</strong
+                ><span>A test visit at that moment</span>
               </div>
               <div id="traffic-response" class="traffic-response"></div>
             </div>
           </section>
           <section class="timeline-section" aria-labelledby="timeline-title">
             <div class="section-heading">
-              <h2 id="timeline-title">Observed rollout</h2>
+              <h2 id="timeline-title">What happened, second by second</h2>
               <div class="chart-legend">
-                <span class="available-key">Available</span
-                ><span class="updated-key">Updated</span
-                ><span class="sample-key">HTTP sample</span>
+                <span class="available-key">Ready for people</span
+                ><span class="updated-key">New version</span
+                ><span class="sample-key">Test visit</span>
               </div>
             </div>
             <svg
               id="timeline"
               viewBox="0 0 960 164"
               role="img"
-              aria-label="Available and updated replicas across recorded observations"
+              aria-label="Copies ready and copies updated over time"
             ></svg>
             <div class="time-controls">
-              <button id="latest" class="text-button">Latest observation</button
+              <button id="latest" class="text-button">Jump to the end</button
               ><label for="cursor" class="visually-hidden">Observation</label
               ><input
                 id="cursor"
@@ -112,34 +110,33 @@
               /><output id="cursor-label"></output>
             </div>
             <p class="sampling-note">
-              Sequential API observations and individual HTTP samples. Gaps are
-              unobserved; this is not an uptime guarantee.
+              Checked about twice a second. Nothing is known about the moments in between.
             </p>
           </section>
           <section class="evidence-section" aria-labelledby="evidence-title">
             <div class="section-heading">
-              <h2 id="evidence-title">Observation evidence</h2>
+              <h2 id="evidence-title">The record behind this moment</h2>
               <button id="inspect-json" class="text-button">
-                Inspect source JSON
+                See the raw record
               </button>
             </div>
             <dl class="evidence-facts">
               <div>
-                <dt>Received at</dt>
+                <dt>Time</dt>
                 <dd id="received-at">—</dd>
               </div>
               <div>
-                <dt>Event</dt>
+                <dt>Entry</dt>
                 <dd id="event-id">—</dd>
               </div>
               <div>
-                <dt>Image</dt>
+                <dt>Version’s fingerprint</dt>
                 <dd id="image-hash">—</dd>
               </div>
             </dl>
             <div id="conditions" class="conditions"></div>
             <details class="event-history">
-              <summary>Intent and observer history</summary>
+              <summary>Steps taken</summary>
               <ol id="event-history"></ol>
             </details>
           </section>
@@ -147,28 +144,24 @@
         <section id="qualification-view" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">Executed local scenarios</p>
-              <h1>Qualification</h1>
+              <p class="eyebrow">Run on a real cluster</p>
+              <h1>All five tests</h1>
             </div>
           </div>
           <p class="qualification-scope">
-            Healthy delivery, readiness failure, recovery, rollback, and process
-            interruption after an API write.
+            A good update, a broken one, fixing it, going back, and losing the connection halfway.
           </p>
           <div id="qualification-table"></div>
           <div class="method-note">
-            <h2>Recovery boundary</h2>
+            <h2>If the connection drops halfway</h2>
             <p>
-              The local ledger commits an intent before the Kubernetes write. If
-              the observer dies after that write, it checks the operation
-              annotation, Deployment UID, generation, and exact spec before
-              resuming. The retained drill compares the generation before and
-              after recovery.
+              Every update is written down before it’s sent. If this program dies
+              right after sending it, it looks at what the cluster has, sees the
+              update already arrived and doesn’t send it twice. The last test
+              kills it on purpose to prove that.
             </p>
             <p>
-              One local writer lock coordinates this namespace. This study does
-              not implement distributed consensus or a production delivery
-              platform.
+              Only one update can run at a time.
             </p>
           </div>
         </section>
@@ -177,47 +170,47 @@
     <dialog id="deploy-dialog">
       <form id="deploy-form">
         <div class="dialog-heading">
-          <h2>Deploy release</h2>
+          <h2>Start an update</h2>
           <button
             type="button"
             data-close="deploy-dialog"
-            aria-label="Close deployment controls"
+            aria-label="Close"
           >
             ×
           </button>
         </div>
-        <p>Only the three source-bound local workload images are available.</p>
+        <p>Pick a version. All three are small test programs.</p>
         <label class="release-choice"
           ><input type="radio" name="release" value="v1" checked /><span
             ><strong>v1</strong
-            ><small>Healthy baseline / restore original template</small></span
+            ><small>The original, works</small></span
           ></label
         >
         <label class="release-choice"
           ><input type="radio" name="release" value="v2-unready" /><span
             ><strong>v2-unready</strong
-            ><small>Liveness succeeds; readiness returns HTTP 503</small></span
+            ><small>Broken: it starts but never becomes ready</small></span
           ></label
         >
         <label class="release-choice"
           ><input type="radio" name="release" value="v2" /><span
-            ><strong>v2</strong><small>Healthy replacement release</small></span
+            ><strong>v2</strong><small>The new one, works</small></span
           ></label
         >
         <p class="dialog-note">
-          Writes only to k3d-manifest-review-lab / manifest-review-study.
+          This only touches the test cluster.
         </p>
         <div id="deploy-status" role="status"></div>
-        <button type="submit" class="primary">Apply and observe</button>
+        <button type="submit" class="primary">Start and watch</button>
       </form>
     </dialog>
     <dialog id="source-dialog" class="source-dialog">
       <div class="dialog-heading">
-        <h2>Source observation</h2>
+        <h2>Raw record</h2>
         <button
           type="button"
           data-close="source-dialog"
-          aria-label="Close source observation"
+          aria-label="Close"
         >
           ×
         </button>
@@ -227,11 +220,11 @@
     </dialog>
     <dialog id="pod-dialog">
       <div class="dialog-heading">
-        <h2>Pod identity</h2>
+        <h2>About this copy</h2>
         <button
           type="button"
           data-close="pod-dialog"
-          aria-label="Close Pod identity"
+          aria-label="Close"
         >
           ×
         </button>
@@ -239,9 +232,8 @@
       <dl id="pod-details"></dl>
     </dialog>
     <footer>
-      <span>Affirm · Software Engineer I, Continuous Delivery reference</span
-      ><a href="https://github.com/Michaelhoang8/manifest-review"
-        >Source and methodology</a
+      <span>Everything here ran on a real Kubernetes cluster</span><a href="https://github.com/Michaelhoang8/manifest-review"
+        >Source code</a
       >
     </footer>
   </body>

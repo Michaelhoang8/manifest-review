@@ -1,7 +1,7 @@
 import json
 import unittest
-from portfolio import devops_apps as d
-from portfolio.validation import ValidationError
+from classic import devops_apps as d
+from classic.validation import ValidationError
 
 def manifest():
     return {'apiVersion': 'apps/v1', 'kind': 'Deployment', 'spec': {'replicas': 2, 'selector': {'matchLabels': {'app': 'demo'}}, 'template': {'metadata': {'labels': {'app': 'demo'}}, 'spec': {'securityContext': {'runAsNonRoot': True, 'seccompProfile': {'type': 'RuntimeDefault'}}, 'containers': [{'name': 'api', 'image': 'example.invalid/api@sha256:' + 'a' * 64, 'resources': {'requests': {'cpu': '100m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '128Mi'}}, 'readinessProbe': {'httpGet': {}}, 'livenessProbe': {'exec': {}}, 'securityContext': {'allowPrivilegeEscalation': False, 'readOnlyRootFilesystem': True, 'capabilities': {'drop': ['ALL']}}}]}}}}

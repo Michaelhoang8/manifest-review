@@ -14,12 +14,12 @@ The Go HTTP fixture is original project code. Three versions are compiled from t
 
 [independent-reconciliation.json](../evidence/independent-reconciliation.json) is produced by a separate stdlib oracle over these raw objects. Unit fixtures and browser response-injection tests are explicitly separate from real-cluster evidence. The live namespace is retained across local qualification reruns, so a baseline operation may restore v1 from a prior healthy release rather than represent a cold cluster start.
 
-## Visuals and fonts
+## Escalators
 
-The interface is original HTML/CSS/SVG. No generated screenshots or invented telemetry are used. Ten screenshots from the running application are bound by the [capture manifest](screenshots/manifest.json). The [actual browser review](../evidence/browser-review.json) records the retained-data inspection and an additional v1 deployment submitted through the UI. Both native browser downloads match every operation field and event in read-only SQLite, independently of application export helpers.
+[recorded.json](../escalators/recorded.json) holds the 32 runs behind `escalators/index.html`, recorded on 25 December 2026 on GitHub's Linux machines with the same pinned K3s version. The shoppers and escalators are one small Go program, [main.go](../escalators/app/main.go). "Record the escalators again" under Actions repeats all 32.
 
-The final mobile capture follows a measured correction to an unbroken controller-condition label that caused four pixels of page overflow. The legacy capture follows dark contrast corrections to its summary, controls, paths and badges. Desktop workflow captures precede these narrow style changes; the review records the source chronology. Hosted CI records its real browser workflow separately; an authored CI script is not evidence of a successful hosted run until that run finishes.
+## Fonts
 
-Unbounded and Atkinson Hyperlegible Next are bundled from a pinned [Google Fonts repository](https://github.com/google/fonts) commit. Exact upstream URLs, sizes and hashes are in [font sources](../delivery/static/fonts/sources.json). Their [Unbounded OFL](../delivery/static/fonts/Unbounded-OFL.txt) and [Atkinson OFL](../delivery/static/fonts/AtkinsonHyperlegibleNext-OFL.txt) files are preserved unchanged. The repository MIT license applies to original project code, not a relicensing of these fonts.
+Limelight and Jost, both under the SIL Open Font License. The licence files are beside the fonts, and [sources.json](../delivery/static/fonts/sources.json) has their fingerprints.
 
-The original static-review behavior and tests are preserved in `portfolio/`. [LEGACY.md](LEGACY.md) and `docs/app.png` document the historical interface; they are not screenshots of the rebuilt rollout workbench.
+The file checker in `classic/` came first and keeps its own tests. See [LEGACY.md](LEGACY.md).

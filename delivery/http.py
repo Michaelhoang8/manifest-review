@@ -10,9 +10,9 @@ import re
 import threading
 from http.server import ThreadingHTTPServer
 
-from portfolio.server import handler_for as legacy_handler
-from portfolio.json_input import decode, read_exact
-from portfolio.db import initialize
+from classic.server import handler_for as legacy_handler
+from classic.json_input import decode, read_exact
+from classic.db import initialize
 from .engine import configured
 from .kube import ROOT
 from .model import Conflict, Missing
@@ -216,8 +216,8 @@ def handler_for(workspace, legacy_database):
                         "app.js",
                         "style.css",
                         "legacy.css",
-                        "fonts/Unbounded.ttf",
-                        "fonts/AtkinsonHyperlegibleNext.ttf",
+                        "fonts/Limelight.woff2",
+                        "fonts/Jost.woff2",
                     }
                     if relative not in allowed:
                         raise Missing("Asset not found")
@@ -310,11 +310,11 @@ def handler_for(workspace, legacy_database):
                     )
                     return
                 if (
-                    self.headers.get("X-Portfolio-Client") != "browser"
+                    self.headers.get("X-Page-Client") != "browser"
                     or self.headers.get_content_type() != "application/json"
                 ):
                     self.reply(
-                        403, {"error": "JSON requires X-Portfolio-Client: browser"}
+                        403, {"error": "JSON requires X-Page-Client: browser"}
                     )
                     return
                 if (

@@ -1,8 +1,6 @@
 name: Record the escalators again
 on:
   workflow_dispatch:
-  push:
-    paths: [escalators/record.py, escalators/app/**]
 permissions:
   contents: read
 jobs:
@@ -24,7 +22,6 @@ jobs:
       - run: python scripts/bootstrap_tools.py
       - run: python scripts/cluster.py start
       - run: python -m escalators.record --part ${{ matrix.part }}/4 --output runtime/part${{ matrix.part }}.json
-      - run: echo "DATA $(gzip -9c runtime/part${{ matrix.part }}.json | base64 -w0)"
       - uses: actions/upload-artifact@v4
         with:
           name: escalators-${{ matrix.part }}
